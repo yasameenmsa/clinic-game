@@ -1,0 +1,125 @@
+{
+  "id": 13,
+  "chapter": 2,
+  "title": "طول الجلسة",
+  "goal": "حقّق هدف «طول الجلسة» واخدم مرضاك بكفاءة.",
+  "startingBudget": 1600,
+  "timeLimit": 340,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 230,
+    "spawnIntervalSeconds": 13
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 350,
+          "spawnIntervalSeconds": 13
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 500,
+          "spawnIntervalSeconds": 10
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        }
+      ]
+    },
+    {
+      "id": "session-length",
+      "kind": "pricing",
+      "title": "طول الجلسة وسرعتها",
+      "options": [
+        {
+          "id": "slow",
+          "label": "جلسات طويلة مركزة",
+          "sessionPrice": 55,
+          "spawnIntervalSeconds": 16,
+          "speedMultiplier": 0.8,
+          "description": "سرعة أقل — صبر أعلى"
+        },
+        {
+          "id": "standard",
+          "label": "جلسات متزنة",
+          "sessionPrice": 55,
+          "spawnIntervalSeconds": 13,
+          "speedMultiplier": 1,
+          "description": "الوضع الحالي"
+        },
+        {
+          "id": "fast",
+          "label": "جلسات سريعة",
+          "sessionPrice": 55,
+          "spawnIntervalSeconds": 10,
+          "speedMultiplier": 1.3,
+          "description": "أسرع — مرضى أكثر في وقت أقل"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "جلست أطول بجودة أعلى ضد جلسات أكثر بسرعة — اختار على حسب مرضاك وقدرتك."
+}

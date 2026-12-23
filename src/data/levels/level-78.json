@@ -1,0 +1,136 @@
+{
+  "id": 78,
+  "chapter": 8,
+  "title": "بيع المنتجات",
+  "goal": "حقّق هدف «بيع المنتجات» واخدم مرضاك بكفاءة.",
+  "startingBudget": 4850,
+  "timeLimit": 450,
+  "prices": {
+    "session": 70,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 320,
+    "spawnIntervalSeconds": 8
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 500,
+          "spawnIntervalSeconds": 8
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 650,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "kind": "device",
+      "title": "منتجات دعم",
+      "options": [
+        {
+          "id": "buy",
+          "label": "اشتري منتجات دعم",
+          "cost": 300,
+          "deviceBonus": 20,
+          "description": "+20 جنيه فلسطيني للحالات المناسبة"
+        },
+        {
+          "id": "rent-device",
+          "label": "استأجر منتجات دعم",
+          "cost": 120,
+          "deviceBonus": 20,
+          "description": "+20 جنيه فلسطيني للحالات المناسبة"
+        },
+        {
+          "id": "skip",
+          "label": "استغنى عنه",
+          "cost": 0,
+          "deviceBonus": 0,
+          "description": "من غير تكلفة ومن غير مكافأة"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "منتج مساعد مناسب بيكمل العلاج، ومنتج غلط بيضر السمعة.",
+  "suitableConditions": [
+    "آلام أسفل الظهر",
+    "التهاب مفصل الركبة",
+    "إصابة رياضية",
+    "آلام الرقبة",
+    "تقوس الرجلين",
+    "تأخر المشي"
+  ]
+}

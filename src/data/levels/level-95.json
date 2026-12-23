@@ -1,0 +1,126 @@
+{
+  "id": 95,
+  "chapter": 10,
+  "title": "الامتياز",
+  "goal": "حقّق هدف «الامتياز» واخدم مرضاك بكفاءة.",
+  "startingBudget": 5700,
+  "timeLimit": 440,
+  "prices": {
+    "session": 75,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 350,
+    "spawnIntervalSeconds": 8
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 550,
+          "spawnIntervalSeconds": 8
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 700,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "kind": "budget",
+      "title": "التمويل",
+      "options": [
+        {
+          "id": "none",
+          "label": "من غير تمويل",
+          "cost": 0,
+          "description": "اعتمد على رصيدك الحالي"
+        },
+        {
+          "id": "loan",
+          "label": "قرض توسع",
+          "upkeepCash": -1000,
+          "description": "يضيف 1000 جنيه فلسطيني للسيولة دلوقتي"
+        },
+        {
+          "id": "partner",
+          "label": "شريك ممول",
+          "upkeepCash": -800,
+          "description": "يضيف 800 جنيه فلسطيني مقابل حصة في النمو"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 15,
+    "minCash": 1000,
+    "endOfLevel": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "الامتياز بيبيع نظامك الجاهز — بس النظام لازم يبقى ناجح فعلًا الأول."
+}

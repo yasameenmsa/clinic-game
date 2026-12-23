@@ -1,0 +1,59 @@
+{
+  "id": 9,
+  "chapter": 1,
+  "title": "الإطلاق",
+  "goal": "استثمر 300 جنيه فلسطيني في التسويق صح، اخدم 20 مريضًا، وخلّي تكلفة المريض الواحد أقل من 20 جنيه فلسطيني.",
+  "startingBudget": 1200,
+  "timeLimit": 300,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5
+  },
+  "patientTypes": [
+    { "gender": "female", "ageGroup": "adult", "weight": 0.425, "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"] },
+    { "gender": "male", "ageGroup": "adult", "weight": 0.425, "conditions": ["إصابة رياضية", "آلام الرقبة"] },
+    { "gender": "any", "ageGroup": "child", "weight": 0.15, "conditions": ["تقوس الرجلين", "تأخر المشي"] }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        { "id": "rent-a", "label": "المكان أ — أرخص، مرضى أقل", "cost": 300, "spawnIntervalSeconds": 12 },
+        { "id": "rent-b", "label": "المكان ب — أغلى، مرضى أكثر", "cost": 400, "spawnIntervalSeconds": 10 }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
+        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+      ]
+    },
+    {
+      "id": "marketing",
+      "kind": "marketing",
+      "title": "ميزانية التسويق (300 جنيه فلسطيني)",
+      "options": [
+        { "id": "flyers", "label": "مطويات", "cost": 150, "spawnMultiplier": 0.85, "spawnDelaySeconds": 0, "description": "150 جنيه فلسطيني · وصول فوري متواضع" },
+        { "id": "social", "label": "سوشيال ميديا", "cost": 150, "spawnMultiplier": 0.7, "spawnDelaySeconds": 60, "description": "150 جنيه فلسطيني · بعد 60 ثانية وصول أقوى" },
+        { "id": "doctor", "label": "زيارات أطباء", "cost": 300, "spawnMultiplier": 0.75, "spawnDelaySeconds": 30, "description": "300 جنيه فلسطيني · بعد 30 ثانية وصول ثابت" },
+        { "id": "mix", "label": "خليط متوازن", "cost": 300, "spawnMultiplier": 0.65, "spawnDelaySeconds": 45, "description": "300 جنيه فلسطيني · بعد 45 ثانية أفضل وصول" }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 20,
+    "minCash": 0,
+    "maxSpendPerPatient": 20
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "التسويق بيتحسب بتكلفة المريض مش بزحمة الانتظار: أرخص حملة هي اللي تجيب مريض فعلي بأقل جنيه."
+}

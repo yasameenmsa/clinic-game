@@ -1,0 +1,105 @@
+{
+  "id": 4,
+  "chapter": 1,
+  "title": "العقد",
+  "goal": "قارن عقود الإيجار بعناية، وبعدين اختم الوقت برصيد 900 جنيه فلسطيني على الأقل.",
+  "startingBudget": 1500,
+  "timeLimit": 240,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "spawnIntervalSeconds": 13
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": ["إصابة رياضية", "آلام الرقبة"]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": ["تقوس الرجلين", "تأخر المشي"]
+    }
+  ],
+  "events": [
+    {
+      "id": "clause-event",
+      "type": "clause",
+      "atSeconds": 90,
+      "description": "ظهرت بنود العقد: رسوم صيانة وبند خروج اتفعّلوا حسب عقدك",
+      "conditionalCashDelta": {
+        "lease-a": -50,
+        "lease-b": -150,
+        "lease-c": -300
+      }
+    }
+  ],
+  "choices": [
+    {
+      "id": "lease",
+      "kind": "lease",
+      "title": "عقود الإيجار — اقرأ البنود الصغيرة",
+      "options": [
+        {
+          "id": "lease-a",
+          "label": "عقد متوازن",
+          "cost": 100,
+          "rent": 350,
+          "spawnIntervalSeconds": 13,
+          "maintenance": 50,
+          "exitPenalty": 0,
+          "description": "مقدم 100 · إيجار 350 · صيانة بسيطة · مفيش غرامة خروج"
+        },
+        {
+          "id": "lease-b",
+          "label": "عقد رخيص بمقدم كبير",
+          "cost": 300,
+          "rent": 300,
+          "spawnIntervalSeconds": 11,
+          "maintenance": 150,
+          "exitPenalty": 100,
+          "description": "مقدم 300 · إيجار 300 · مرضى أكثر · بس الصيانة والخروج غاليين"
+        },
+        {
+          "id": "lease-c",
+          "label": "عقد من غير مقدم",
+          "cost": 0,
+          "rent": 420,
+          "spawnIntervalSeconds": 15,
+          "maintenance": 250,
+          "exitPenalty": 300,
+          "description": "من غير مقدم · إيجار 420 · مرضى أقل · والصيانة والخروج أغلى حاجة"
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
+        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 0,
+    "minCash": 900,
+    "endOfLevel": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "أرخص إيجار على الورق ممكن يبقى أغلى عقد في الحقيقة لما تقرأ بنود الصيانة والخروج."
+}

@@ -1,0 +1,140 @@
+{
+  "id": 79,
+  "chapter": 8,
+  "title": "عقود شركات",
+  "goal": "حقّق هدف «عقود شركات» واخدم مرضاك بكفاءة.",
+  "startingBudget": 4900,
+  "timeLimit": 460,
+  "prices": {
+    "session": 70,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 320,
+    "spawnIntervalSeconds": 8
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 500,
+          "spawnIntervalSeconds": 8
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 650,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "kind": "marketing",
+      "title": "التسويق",
+      "options": [
+        {
+          "id": "flyers",
+          "label": "مطويات",
+          "cost": 180,
+          "spawnMultiplier": 0.85,
+          "spawnDelaySeconds": 0,
+          "description": "وصول فوري متواضع"
+        },
+        {
+          "id": "social",
+          "label": "سوشيال ميديا",
+          "cost": 180,
+          "spawnMultiplier": 0.7,
+          "spawnDelaySeconds": 60,
+          "description": "بعد 60 ثانية وصول أقوى"
+        },
+        {
+          "id": "doctor",
+          "label": "زيارات أطباء",
+          "cost": 360,
+          "spawnMultiplier": 0.75,
+          "spawnDelaySeconds": 30,
+          "description": "بعد 30 ثانية وصول ثابت"
+        },
+        {
+          "id": "mix",
+          "label": "خليط متوازن",
+          "cost": 360,
+          "spawnMultiplier": 0.65,
+          "spawnDelaySeconds": 45,
+          "description": "بعد 45 ثانية أفضل وصول"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 20,
+    "minCash": 0,
+    "maxSpendPerPatient": 15
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "عقد شركة واحد مستقر أحسن من عشر حملات عشوائية."
+}

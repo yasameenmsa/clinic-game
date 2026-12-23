@@ -1,0 +1,104 @@
+{
+  "id": 2,
+  "chapter": 1,
+  "title": "الميزانية",
+  "goal": "افتح القسم الثاني، اخدم 15 مريضًا، وإياك ورصيدك ينزل عن صفر.",
+  "startingBudget": 1500,
+  "timeLimit": 240,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 200
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": ["إصابة رياضية", "آلام الرقبة"]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": ["تقوس الرجلين", "تأخر المشي"]
+    }
+  ],
+  "events": [
+    {
+      "id": "breakdown",
+      "type": "breakdown",
+      "atSeconds": 60,
+      "description": "عطل مفاجئ في أحد الأجهزة — الإصلاح كلّفك 250 جنيه فلسطيني",
+      "cashDelta": -250
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 300,
+          "spawnIntervalSeconds": 14
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 450,
+          "spawnIntervalSeconds": 10
+        }
+      ]
+    },
+    {
+      "id": "second-section",
+      "kind": "secondSection",
+      "title": "القسم الثاني",
+      "options": [
+        {
+          "id": "closed",
+          "label": "من غير القسم الثاني",
+          "cost": 0,
+          "description": "مرضى الجنس الآخر هييجوا ومش هتقدر تعالجهم"
+        },
+        {
+          "id": "open-second",
+          "label": "افتح القسم الثاني (تقسيم + سرير + معالج)",
+          "cost": 300,
+          "salaryCost": 200,
+          "hireOtherGender": true,
+          "description": "تقسيم 100 + سرير 200 + راتب معالج 200 جنيه فلسطيني — أنت تفضل في قسمك، والمعالج الجديد يعالج في قسمه"
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        { "id": "one-bed", "label": "سرير واحد في قسمك", "cost": 200, "beds": 1 },
+        { "id": "two-beds", "label": "سريران في قسمك", "cost": 400, "beds": 2 }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 15,
+    "minCash": 0,
+    "neverBelowZero": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "الميزانية مش بس المصاريف: سيب دايمًا احتياطي للطوارئ، لأن العطل بييجي في أسوأ وقت."
+}

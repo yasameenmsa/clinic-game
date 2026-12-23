@@ -1,0 +1,115 @@
+{
+  "id": 65,
+  "chapter": 7,
+  "title": "خطأ إداري",
+  "goal": "حقّق هدف «خطأ إداري» واخدم مرضاك بكفاءة.",
+  "startingBudget": 4200,
+  "timeLimit": 410,
+  "prices": {
+    "session": 65,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 305,
+    "spawnIntervalSeconds": 8
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "admin",
+      "type": "event",
+      "atSeconds": 100,
+      "cashDelta": -100,
+      "description": "خطأ إداري كلّفك تعويضًا"
+    },
+    {
+      "id": "admin-rep",
+      "type": "reputation",
+      "atSeconds": 100,
+      "reputationDelta": -5,
+      "description": "الخطأ الإداري وصل للمريض"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 475,
+          "spawnIntervalSeconds": 8
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 625,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "الخطأ الإداري الصغير بيكلف ثقة كبيرة. راجع قبل ما تبعت."
+}

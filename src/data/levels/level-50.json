@@ -1,0 +1,108 @@
+{
+  "id": 50,
+  "chapter": 5,
+  "title": "امتحان: أسبوع من غيرك",
+  "goal": "حقّق هدف «امتحان: أسبوع من غيرك» واخدم مرضاك بكفاءة.",
+  "startingBudget": 3450,
+  "timeLimit": 440,
+  "prices": {
+    "session": 60,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 275,
+    "spawnIntervalSeconds": 10
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "sick",
+      "type": "cancellation",
+      "atSeconds": 150,
+      "description": "المريض تاني ألغى لغياب التنظيم"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 425,
+          "spawnIntervalSeconds": 10
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 575,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 25,
+    "minCash": 0,
+    "endOfLevel": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "العيادة اللي بتقف بغياب صاحبها لسه مش مشروع، لسه شغلانة."
+}

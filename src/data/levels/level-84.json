@@ -1,0 +1,133 @@
+{
+  "id": 84,
+  "chapter": 9,
+  "title": "المعدات الكبيرة",
+  "goal": "حقّق هدف «المعدات الكبيرة» واخدم مرضاك بكفاءة.",
+  "startingBudget": 5150,
+  "timeLimit": 420,
+  "prices": {
+    "session": 70,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 335,
+    "spawnIntervalSeconds": 8
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 525,
+          "spawnIntervalSeconds": 8
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 675,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "kind": "device",
+      "title": "الجهاز الكبير",
+      "options": [
+        {
+          "id": "buy",
+          "label": "اشتري الجهاز الكبير",
+          "cost": 800,
+          "deviceBonus": 20,
+          "description": "+20 جنيه فلسطيني للحالات المناسبة"
+        },
+        {
+          "id": "rent-device",
+          "label": "استأجر الجهاز الكبير",
+          "cost": 250,
+          "deviceBonus": 20,
+          "description": "+20 جنيه فلسطيني للحالات المناسبة"
+        },
+        {
+          "id": "skip",
+          "label": "استغنى عنه",
+          "cost": 0,
+          "deviceBonus": 0,
+          "description": "من غير تكلفة ومن غير مكافأة"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 12,
+    "minCash": 0,
+    "devicePaysOff": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "المعدة الكبيرة قرار رأسمالي: الاستئجار بيختبر الطلب قبل الشراء.",
+  "suitableConditions": [
+    "آلام أسفل الظهر",
+    "إصابة رياضية"
+  ]
+}

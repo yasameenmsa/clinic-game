@@ -1,0 +1,109 @@
+{
+  "id": 48,
+  "chapter": 5,
+  "title": "الصراع",
+  "goal": "حقّق هدف «الصراع» واخدم مرضاك بكفاءة.",
+  "startingBudget": 3350,
+  "timeLimit": 420,
+  "prices": {
+    "session": 60,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 275,
+    "spawnIntervalSeconds": 10
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "conflict",
+      "type": "reputation",
+      "atSeconds": 120,
+      "reputationDelta": -8,
+      "description": "خلاف في الفريق أثر على الجو العام"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 425,
+          "spawnIntervalSeconds": 10
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 575,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0,
+    "minReputation": 75
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "صراع الفريق بيظهر على وش المرضى قبل ما يظهر في الأرقام."
+}

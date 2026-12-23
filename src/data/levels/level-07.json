@@ -1,0 +1,60 @@
+{
+  "id": 7,
+  "chapter": 1,
+  "title": "أول جهاز",
+  "goal": "قرر تشتري الجهاز ولا تستأجره ولا تستغنى عنه — ولازم دخل الجهاز يغطي تكلفته.",
+  "startingBudget": 1400,
+  "timeLimit": 300,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "spawnIntervalSeconds": 12
+  },
+  "patientTypes": [
+    { "gender": "female", "ageGroup": "adult", "weight": 0.425, "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"] },
+    { "gender": "male", "ageGroup": "adult", "weight": 0.425, "conditions": ["إصابة رياضية", "آلام الرقبة"] },
+    { "gender": "any", "ageGroup": "child", "weight": 0.15, "conditions": ["تقوس الرجلين", "تأخر المشي"] }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        { "id": "rent-a", "label": "المكان أ — أرخص، مرضى أقل", "cost": 350, "spawnIntervalSeconds": 12 },
+        { "id": "rent-b", "label": "المكان ب — أغلى، مرضى أكثر", "cost": 450, "spawnIntervalSeconds": 9 }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
+        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+      ]
+    },
+    {
+      "id": "device",
+      "kind": "device",
+      "title": "الجهاز الجديد (+20 للحالات المناسبة)",
+      "options": [
+        { "id": "buy", "label": "اشتري الجهاز", "cost": 600, "deviceBonus": 20, "description": "600 جنيه فلسطيني مرة واحدة — +20 للحالات المناسبة" },
+        { "id": "rent-device", "label": "استأجر الجهاز للمستوى", "cost": 150, "deviceBonus": 20, "description": "150 جنيه فلسطيني للمستوى — +20 للحالات المناسبة" },
+        { "id": "skip", "label": "استغنى عن الجهاز", "cost": 0, "deviceBonus": 0, "description": "من غير تكلفة ومن غير مكافأة الجهاز" }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 8,
+    "minCash": 0,
+    "devicePaysOff": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "suitableConditions": ["آلام أسفل الظهر", "إصابة رياضية"],
+  "lesson": "الجهاز استثمار: ما بيكسبش إلا لما حالاته المناسبة تيجي كفاية. الاستئجار بيقلل المخاطرة لما الطلب مش مضمون."
+}

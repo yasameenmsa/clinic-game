@@ -1,0 +1,122 @@
+{
+  "id": 86,
+  "chapter": 9,
+  "title": "التفويض",
+  "goal": "حقّق هدف «التفويض» واخدم مرضاك بكفاءة.",
+  "startingBudget": 5250,
+  "timeLimit": 440,
+  "prices": {
+    "session": 75,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 335,
+    "spawnIntervalSeconds": 8
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 525,
+          "spawnIntervalSeconds": 8
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 675,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "second-section",
+      "kind": "secondSection",
+      "title": "القسم الثاني",
+      "options": [
+        {
+          "id": "closed",
+          "label": "من غير القسم الثاني",
+          "cost": 0,
+          "description": "مرضى الجنس الآخر هييجوا ومش هتقدر تعالجهم"
+        },
+        {
+          "id": "open-second",
+          "label": "افتح القسم الثاني (تقسيم + سرير + معالج)",
+          "cost": 300,
+          "salaryCost": 335,
+          "hireOtherGender": true,
+          "speedMultiplier": 1.15,
+          "description": "تقسيم 100 + سرير 200 + راتب معالج 335 جنيه فلسطيني — أنت تفضل في قسمك"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 20,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "التفويض بيحرر وقتك من التشغيل عشان تبني النمو."
+}

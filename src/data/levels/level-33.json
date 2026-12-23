@@ -1,0 +1,134 @@
+{
+  "id": 33,
+  "chapter": 4,
+  "title": "إحالات الأطباء",
+  "goal": "حقّق هدف «إحالات الأطباء» واخدم مرضاك بكفاءة.",
+  "startingBudget": 2600,
+  "timeLimit": 360,
+  "prices": {
+    "session": 55,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 260,
+    "spawnIntervalSeconds": 11
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 400,
+          "spawnIntervalSeconds": 11
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 550,
+          "spawnIntervalSeconds": 8
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "kind": "marketing",
+      "title": "التسويق",
+      "options": [
+        {
+          "id": "flyers",
+          "label": "مطويات",
+          "cost": 180,
+          "spawnMultiplier": 0.85,
+          "spawnDelaySeconds": 0,
+          "description": "وصول فوري متواضع"
+        },
+        {
+          "id": "social",
+          "label": "سوشيال ميديا",
+          "cost": 180,
+          "spawnMultiplier": 0.7,
+          "spawnDelaySeconds": 60,
+          "description": "بعد 60 ثانية وصول أقوى"
+        },
+        {
+          "id": "doctor",
+          "label": "زيارات أطباء",
+          "cost": 360,
+          "spawnMultiplier": 0.75,
+          "spawnDelaySeconds": 30,
+          "description": "بعد 30 ثانية وصول ثابت"
+        },
+        {
+          "id": "mix",
+          "label": "خليط متوازن",
+          "cost": 360,
+          "spawnMultiplier": 0.65,
+          "spawnDelaySeconds": 45,
+          "description": "بعد 45 ثانية أفضل وصول"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 20,
+    "minCash": 0,
+    "maxSpendPerPatient": 20
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "إحالة دكتور موثوق بتساوي عشرات الإعلانات."
+}

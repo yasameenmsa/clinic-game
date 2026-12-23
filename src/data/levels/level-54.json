@@ -1,0 +1,136 @@
+{
+  "id": 54,
+  "chapter": 6,
+  "title": "الصيانة",
+  "goal": "حقّق هدف «الصيانة» واخدم مرضاك بكفاءة.",
+  "startingBudget": 3650,
+  "timeLimit": 390,
+  "prices": {
+    "session": 60,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 290,
+    "spawnIntervalSeconds": 9
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "maint",
+      "type": "event",
+      "atSeconds": 120,
+      "cashDelta": -150,
+      "description": "صيانة دورية للأجهزة والأسرة"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 450,
+          "spawnIntervalSeconds": 9
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 600,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "kind": "device",
+      "title": "جهاز الصيانة",
+      "options": [
+        {
+          "id": "buy",
+          "label": "اشتري جهاز الصيانة",
+          "cost": 500,
+          "deviceBonus": 20,
+          "description": "+20 جنيه فلسطيني للحالات المناسبة"
+        },
+        {
+          "id": "rent-device",
+          "label": "استأجر جهاز الصيانة",
+          "cost": 150,
+          "deviceBonus": 20,
+          "description": "+20 جنيه فلسطيني للحالات المناسبة"
+        },
+        {
+          "id": "skip",
+          "label": "استغنى عنه",
+          "cost": 0,
+          "deviceBonus": 0,
+          "description": "من غير تكلفة ومن غير مكافأة"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "الصيانة المخططة أرخص دايمًا من العطل المفاجئ."
+}

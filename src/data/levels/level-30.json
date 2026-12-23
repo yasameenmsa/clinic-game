@@ -1,0 +1,112 @@
+{
+  "id": 30,
+  "chapter": 3,
+  "title": "امتحان: أزمة سيولة",
+  "goal": "حقّق هدف «امتحان: أزمة سيولة» واخدم مرضاك بكفاءة.",
+  "startingBudget": 2450,
+  "timeLimit": 420,
+  "prices": {
+    "session": 55,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 245,
+    "spawnIntervalSeconds": 12
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "crisis1",
+      "type": "event",
+      "atSeconds": 90,
+      "cashDelta": -150,
+      "description": "تكلفة مفاجئة"
+    },
+    {
+      "id": "crisis2",
+      "type": "event",
+      "atSeconds": 200,
+      "cashDelta": -150,
+      "description": "دفعة تانية مفاجئة"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 375,
+          "spawnIntervalSeconds": 12
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 525,
+          "spawnIntervalSeconds": 9
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 12,
+    "minCash": 0,
+    "endOfLevel": true,
+    "neverBelowZero": true,
+    "minProfit": 200
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "في أزمة السيولة اللي بينجو هو اللي عنده احتياطي وخطة تقشف."
+}

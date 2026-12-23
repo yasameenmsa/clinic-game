@@ -1,0 +1,57 @@
+{
+  "id": 6,
+  "chapter": 1,
+  "title": "التصميم الداخلي",
+  "goal": "وزّع الاستقبال والأسرة والكراسي على الشبكة، اخدم 18 مريضًا، وخلّي متوسط الانتظار أقل من 15 ثانية.",
+  "startingBudget": 1300,
+  "timeLimit": 300,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "spawnIntervalSeconds": 12
+  },
+  "patientTypes": [
+    { "gender": "female", "ageGroup": "adult", "weight": 0.425, "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"] },
+    { "gender": "male", "ageGroup": "adult", "weight": 0.425, "conditions": ["إصابة رياضية", "آلام الرقبة"] },
+    { "gender": "any", "ageGroup": "child", "weight": 0.15, "conditions": ["تقوس الرجلين", "تأخر المشي"] }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        { "id": "rent-a", "label": "المكان أ — أرخص، مرضى أقل", "cost": 350, "spawnIntervalSeconds": 12 },
+        { "id": "rent-b", "label": "المكان ب — أغلى، مرضى أكثر", "cost": 450, "spawnIntervalSeconds": 9 }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
+        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+      ]
+    },
+    {
+      "id": "layout",
+      "kind": "layout",
+      "title": "شبكة التخطيط (٤×٣)",
+      "options": [
+        { "id": "place-items", "label": "وزّع العناصر على الشبكة", "description": "قرّب الأسرة من الاستقبال عشان تقلل المشي وتزوّد صبر المرضى" }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0,
+    "maxAvgWaitSeconds": 15
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "كل خطوة زيادة بين الاستقبال والسرير بتتاكل من صبر المريض. التخطيط المضغوط خدمة أسرع بنفس عدد الموظفين."
+}

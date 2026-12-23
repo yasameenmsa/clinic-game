@@ -1,0 +1,103 @@
+{
+  "id": 20,
+  "chapter": 2,
+  "title": "امتحان: عشرون مريضًا",
+  "goal": "حقّق هدف «امتحان: عشرون مريضًا» واخدم مرضاك بكفاءة.",
+  "startingBudget": 1950,
+  "timeLimit": 410,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 230,
+    "spawnIntervalSeconds": 13
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "exam-cost",
+      "type": "event",
+      "atSeconds": 120,
+      "cashDelta": -100,
+      "description": "مصاريف شهر الامتحان"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 350,
+          "spawnIntervalSeconds": 13
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 500,
+          "spawnIntervalSeconds": 10
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 20,
+    "minCash": 0,
+    "endOfLevel": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "كل مهارات الفصل الأول في امتحان واحد: استقبال وحجز ودفع وسمعة."
+}

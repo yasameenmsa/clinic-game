@@ -1,0 +1,135 @@
+{
+  "id": 3,
+  "chapter": 1,
+  "title": "التفاوض",
+  "goal": "تفاوض على الإيجار لحد ما يوصل 400 جنيه فلسطيني أو أقل، وبعدين اخدم 14 مريضًا.",
+  "startingBudget": 1200,
+  "timeLimit": 240,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "rent": 500,
+    "spawnIntervalSeconds": 12
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": ["إصابة رياضية", "آلام الرقبة"]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": ["تقوس الرجلين", "تأخر المشي"]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "negotiate-1",
+      "kind": "negotiate",
+      "title": "جولة التفاوض الأولى — الإيجار بيبدأ من 500",
+      "options": [
+        {
+          "id": "longer-1",
+          "label": "عقد أطول بسعر أقل",
+          "rentDelta": -50,
+          "description": "تلتزم بمدة أطول مقابل خصم 50 جنيه فلسطيني من الإيجار"
+        },
+        {
+          "id": "advance-1",
+          "label": "دفع مقدمًا",
+          "rentDelta": -100,
+          "upkeepCash": 150,
+          "description": "تدفع 150 جنيه فلسطيني مقدمًا مقابل خصم 100 من الإيجار"
+        },
+        {
+          "id": "walk-1",
+          "label": "امشِ وسيب المكان",
+          "rentDelta": 0,
+          "description": "تسيب المكان وتكمل في نفس الإيجار 500"
+        }
+      ]
+    },
+    {
+      "id": "negotiate-2",
+      "kind": "negotiate",
+      "title": "جولة التفاوض الثانية",
+      "options": [
+        {
+          "id": "longer-2",
+          "label": "عقد أطول بسعر أقل",
+          "rentDelta": -50,
+          "description": "خصم إضافي 50 جنيه فلسطيني من الإيجار مقابل التزام أطول"
+        },
+        {
+          "id": "advance-2",
+          "label": "دفع مقدمًا",
+          "rentDelta": -100,
+          "upkeepCash": 150,
+          "description": "تدفع 150 جنيه فلسطيني مقدمًا مقابل خصم 100 من الإيجار"
+        },
+        {
+          "id": "walk-2",
+          "label": "امشِ وسيب المكان",
+          "rentDelta": 0,
+          "description": "تسيب المكان وتكمل في نفس الإيجار"
+        }
+      ]
+    },
+    {
+      "id": "negotiate-3",
+      "kind": "negotiate",
+      "title": "جولة التفاوض الثالثة والأخيرة",
+      "options": [
+        {
+          "id": "longer-3",
+          "label": "عقد أطول بسعر أقل",
+          "rentDelta": -50,
+          "description": "خصم 50 جنيه فلسطيني من الإيجار"
+        },
+        {
+          "id": "advance-3",
+          "label": "دفع مقدمًا",
+          "rentDelta": -100,
+          "upkeepCash": 150,
+          "description": "تدفع 150 جنيه فلسطيني مقدمًا مقابل خصم 100 من الإيجار"
+        },
+        {
+          "id": "walk-3",
+          "label": "امشِ وسيب المكان",
+          "rentDelta": 0,
+          "description": "تسيب المكان وتكمل في نفس الإيجار — وممكن تخسر المستوى"
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
+        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 14,
+    "minCash": 0,
+    "maxRent": 400
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "الدفع المقدم بيوفّر في الإيجار بس بياكل سيولة. التفاوض الشاطر بيوزن الاتنين."
+}

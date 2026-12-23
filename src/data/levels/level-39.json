@@ -1,0 +1,124 @@
+{
+  "id": 39,
+  "chapter": 4,
+  "title": "المنافس",
+  "goal": "حقّق هدف «المنافس» واخدم مرضاك بكفاءة.",
+  "startingBudget": 2900,
+  "timeLimit": 420,
+  "prices": {
+    "session": 55,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 260,
+    "spawnIntervalSeconds": 11
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "competitor",
+      "type": "reputation",
+      "atSeconds": 90,
+      "reputationDelta": -5,
+      "description": "المنافس الجديد شفط جزء من مرضاك"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 400,
+          "spawnIntervalSeconds": 11
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 550,
+          "spawnIntervalSeconds": 8
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "kind": "pricing",
+      "title": "سعر الجلسة",
+      "options": [
+        {
+          "id": "match",
+          "label": "نافس بالسعر 50",
+          "sessionPrice": 50,
+          "spawnIntervalSeconds": 11,
+          "description": "سعر السوق"
+        },
+        {
+          "id": "premium",
+          "label": "امّيز بالجودة 70",
+          "sessionPrice": 70,
+          "spawnIntervalSeconds": 14,
+          "patienceDelta": -2,
+          "description": "أغلى بس صورة أقوى"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 18,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "المنافس مش بيتنافس بالسعر بس. التمييز بالجودة أحيانًا أرخص من الحرب السعرية."
+}

@@ -1,0 +1,107 @@
+{
+  "id": 14,
+  "chapter": 2,
+  "title": "الإلغاءات",
+  "goal": "حقّق هدف «الإلغاءات» واخدم مرضاك بكفاءة.",
+  "startingBudget": 1650,
+  "timeLimit": 350,
+  "prices": {
+    "session": 50,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 230,
+    "spawnIntervalSeconds": 13
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "cancel-1",
+      "type": "cancellation",
+      "atSeconds": 90,
+      "description": "مريض ألغى حجزه في آخر لحظة"
+    },
+    {
+      "id": "cancel-2",
+      "type": "cancellation",
+      "atSeconds": 180,
+      "description": "مريض تاني ألغى ومشي"
+    }
+  ],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 350,
+          "spawnIntervalSeconds": 13
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 500,
+          "spawnIntervalSeconds": 10
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 19,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "الإلغاءات جزء من الشغل: اللي يلغي بسرعة يسيب مكان للي بعده."
+}

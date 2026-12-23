@@ -1,0 +1,128 @@
+{
+  "id": 41,
+  "chapter": 5,
+  "title": "السكرتير",
+  "goal": "حقّق هدف «السكرتير» واخدم مرضاك بكفاءة.",
+  "startingBudget": 3000,
+  "timeLimit": 350,
+  "prices": {
+    "session": 60,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 275,
+    "spawnIntervalSeconds": 10
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 425,
+          "spawnIntervalSeconds": 10
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 575,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "kind": "device",
+      "title": "السكرتير والتنظيم",
+      "options": [
+        {
+          "id": "none",
+          "label": "من غير تدريب",
+          "cost": 0,
+          "speedMultiplier": 1,
+          "description": "السرعة الحالية"
+        },
+        {
+          "id": "course",
+          "label": "دورة تدريبية",
+          "cost": 150,
+          "speedMultiplier": 1.25,
+          "description": "سرعة علاج أعلى بـ25%"
+        },
+        {
+          "id": "intensive",
+          "label": "تدريب مكثف",
+          "cost": 250,
+          "speedMultiplier": 1.45,
+          "description": "سرعة علاج أعلى بـ45%"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 16,
+    "minCash": 0
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "سكرتير منظم بيرفع سرعة الاستقبال وبيقلل أخطاء الحجز."
+}

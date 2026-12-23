@@ -1,0 +1,129 @@
+{
+  "id": 55,
+  "chapter": 6,
+  "title": "النظافة",
+  "goal": "حقّق هدف «النظافة» واخدم مرضاك بكفاءة.",
+  "startingBudget": 3700,
+  "timeLimit": 400,
+  "prices": {
+    "session": 60,
+    "bed": 200,
+    "cleaning": 5,
+    "partition": 100,
+    "salary": 290,
+    "spawnIntervalSeconds": 9
+  },
+  "patientTypes": [
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي"
+      ]
+    }
+  ],
+  "events": [],
+  "choices": [
+    {
+      "id": "rent",
+      "kind": "rent",
+      "options": [
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 450,
+          "spawnIntervalSeconds": 9
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 600,
+          "spawnIntervalSeconds": 7
+        }
+      ]
+    },
+    {
+      "id": "beds",
+      "kind": "beds",
+      "options": [
+        {
+          "id": "beds-1",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "beds-2",
+          "label": "سريران",
+          "cost": 400,
+          "beds": 2
+        },
+        {
+          "id": "beds-3",
+          "label": "3 أسرّة",
+          "cost": 600,
+          "beds": 3
+        }
+      ]
+    },
+    {
+      "id": "license",
+      "kind": "license",
+      "title": "قائمة الترخيص",
+      "options": [
+        {
+          "id": "safety",
+          "label": "معايير السلامة",
+          "cost": 150,
+          "spawnDelaySeconds": 20,
+          "description": "سلامة المكان والأسرة — انتظار 20 ثانية"
+        },
+        {
+          "id": "hygiene",
+          "label": "النظافة والتعقيم",
+          "cost": 100,
+          "spawnDelaySeconds": 15,
+          "description": "تعقيم ونظافة يومية — انتظار 15 ثانية"
+        },
+        {
+          "id": "records",
+          "label": "سجلات المرضى",
+          "cost": 80,
+          "spawnDelaySeconds": 10,
+          "description": "ملفات منظمة — انتظار 10 ثانية"
+        }
+      ]
+    }
+  ],
+  "winRules": {
+    "patientsServed": 16,
+    "minCash": 0,
+    "requireLicense": true
+  },
+  "starRules": {
+    "oneStar": "goal met",
+    "twoStarsLostMax": 2,
+    "threeStarsLostMax": 0
+  },
+  "lesson": "النظافة مش بند ترخيص وخلاص — هي جزء من تجربة العلاج."
+}
