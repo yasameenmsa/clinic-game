@@ -21,13 +21,14 @@ import Auth from './ui/Auth';
 import ErrorBoundary from './ui/ErrorBoundary';
 import ChapterMap from './ui/ChapterMap';
 import GameShell from './ui/GameShell';
+import Help from './ui/Help';
 import Menu from './ui/Menu';
 import Settings from './ui/Settings';
 import Setup from './ui/Setup';
 import SignIn from './ui/SignIn';
 import { LEVELS } from './data/levels';
 
-type Screen = 'signin' | 'menu' | 'map' | 'setup' | 'game';
+type Screen = 'signin' | 'menu' | 'help' | 'map' | 'setup' | 'game';
 
 interface StoredSetup extends LevelSetup {
   startingCash: number;
@@ -138,6 +139,7 @@ export default function App() {
           username={loadAuth()?.username ?? ''}
           totalStars={Object.values(save.progress.stars).reduce((sum, n) => sum + n, 0)}
           onPlay={() => setScreen('map')}
+          onHelp={() => setScreen('help')}
           onSettings={() => setSettingsOpen(true)}
           onLogout={() => {
             clearSession();
@@ -157,6 +159,10 @@ export default function App() {
         )}
       </>
     );
+  }
+
+  if (screen === 'help') {
+    return <Help onBack={() => setScreen('menu')} />;
   }
 
   if (screen === 'map') {

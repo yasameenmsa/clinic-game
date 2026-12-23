@@ -6,6 +6,14 @@ hand-authored; levels 11–100 are generated from the chapter topics on the
 same engine (`tools/generate-levels.ts`) and balance-checked by the test
 suite. Plan for Phase 1: `docs/plans/phase-1.md`.
 
+## Play
+
+- **Play online:** https://yasameenmsa.github.io/clinic-game/
+- **How to play (full Arabic guide):** [`docs/how-to-play.md`](docs/how-to-play.md)
+  — also available in-game from **كيف تلعب؟** on the main menu.
+- **Promo / demo video (70s):** [`public/clinic-game-ad.mp4`](public/clinic-game-ad.mp4)
+  (served at `/clinic-game/clinic-game-ad.mp4`).
+
 ## Run (development)
 
 ```bash

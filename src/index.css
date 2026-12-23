@@ -637,3 +637,27 @@ body {
     font-size: 0.8rem;
   }
 }
+
+/* ---------- help ---------- */
+
+.help-video {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid #eee0da;
+  background: #1f1a1c;
+  display: block;
+}
+
+.help-steps {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #4a3b40;
+  line-height: 1.75;
+}
+
+.help-steps strong {
+  color: #1f1a1c;
+}
