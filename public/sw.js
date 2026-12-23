@@ -1,5 +1,7 @@
 const CACHE = 'clinic-game-v1';
-const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+// Relative to the service worker location so it also works under a sub-path
+// such as GitHub Pages project sites (/clinic-game/).
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -38,7 +40,7 @@ self.addEventListener('fetch', (event) => {
           })
           .catch(() => {
             if (request.mode === 'navigate') {
-              return caches.match('/index.html');
+              return caches.match('./index.html');
             }
             return new Response('', { status: 504 });
           }),
