@@ -209,6 +209,18 @@ function buildBed(
   return bed;
 }
 
+/** Therapist scrubs: dark pink for women therapists, dark blue for men therapists, white shoes. */
+function buildTherapistFigure(gender: Gender): THREE.Group {
+  const scrub = gender === 'female' ? 0x9d3a5c : 0x1f4e79;
+  return buildFigure({
+    body: scrub,
+    legs: scrub,
+    skin: gender === 'female' ? 0xf2c9a4 : 0xe8b48c,
+    hair: 0x2c211c,
+    shoes: 0xf5f5f5,
+  }).group;
+}
+
 function buildWaitingChair(parent: THREE.Object3D, position: Vec3, pickId: string): THREE.Group {
   const chair = new THREE.Group();
   chair.position.set(position[0], position[1], position[2]);
@@ -409,15 +421,7 @@ export function buildClinic(config: ClinicSceneConfig): BuiltClinic {
   if (secondOpen) {
     const secondCenterX = womenActive ? 3 : -3;
     secondTherapistStandbyPosition = [secondCenterX + 0.2, 0.16, -1.55];
-    const secondTherapist = buildFigure(
-      {
-        body: 0xf2f2ee,
-        legs: 0x2f5f5a,
-        skin: 0xe8b48c,
-        hair: 0x2c211c,
-      },
-      { therapist: true },
-    ).group;
+    const secondTherapist = buildTherapistFigure(womenActive ? 'male' : 'female');
     secondTherapist.position.set(...secondTherapistStandbyPosition);
     secondTherapist.rotation.y = Math.PI;
     secondTherapist.userData['pickId'] = 'therapist-2';
@@ -478,15 +482,7 @@ export function buildClinic(config: ClinicSceneConfig): BuiltClinic {
   buildPlant(clinic, [5.5, 0.12, 1.7], 0.9);
 
   // The player figure behind the desk; patient figures are spawned by the session.
-  const therapist = buildFigure(
-    {
-      body: 0xf5f5f5,
-      legs: 0x2f6f6a,
-      skin: 0xf2c9a4,
-      hair: 0x2c211c,
-    },
-    { therapist: true },
-  ).group;
+  const therapist = buildTherapistFigure(config.openSection);
   therapist.position.set(4.05, 0.12, 1.85);
   therapist.userData['pickId'] = 'player';
   clinic.add(therapist);
