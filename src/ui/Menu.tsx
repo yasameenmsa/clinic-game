@@ -5,6 +5,7 @@ interface MenuProps {
   username: string;
   totalStars: number;
   onPlay: () => void;
+  onHelp: () => void;
   onSettings: () => void;
   onLogout: () => void;
 }
@@ -14,6 +15,7 @@ export default function Menu({
   username,
   totalStars,
   onPlay,
+  onHelp,
   onSettings,
   onLogout,
 }: MenuProps) {
@@ -35,6 +37,9 @@ export default function Menu({
 
         <button type="button" className="btn btn--primary" onClick={onPlay}>
           ابدأ اللعب
+        </button>
+        <button type="button" className="btn btn--secondary" onClick={onHelp}>
+          كيف تلعب؟
         </button>
         <button type="button" className="btn btn--secondary" onClick={onSettings}>
           الإعدادات
