@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Gender } from '../game/types';
-import { createFigure } from './figures';
+import { buildFigure } from './figures';
 
 export interface ClinicSceneConfig {
   openSection: Gender;
@@ -409,12 +409,15 @@ export function buildClinic(config: ClinicSceneConfig): BuiltClinic {
   if (secondOpen) {
     const secondCenterX = womenActive ? 3 : -3;
     secondTherapistStandbyPosition = [secondCenterX + 0.2, 0.16, -1.55];
-    const secondTherapist = createFigure({
-      body: womenActive ? 0x7fb6d9 : 0xd98aa5,
-      legs: 0x3f4a4a,
-      skin: 0xe8b48c,
-      hair: 0x2c211c,
-    });
+    const secondTherapist = buildFigure(
+      {
+        body: 0xf2f2ee,
+        legs: 0x2f5f5a,
+        skin: 0xe8b48c,
+        hair: 0x2c211c,
+      },
+      { therapist: true },
+    ).group;
     secondTherapist.position.set(...secondTherapistStandbyPosition);
     secondTherapist.rotation.y = Math.PI;
     secondTherapist.userData['pickId'] = 'therapist-2';
@@ -475,12 +478,15 @@ export function buildClinic(config: ClinicSceneConfig): BuiltClinic {
   buildPlant(clinic, [5.5, 0.12, 1.7], 0.9);
 
   // The player figure behind the desk; patient figures are spawned by the session.
-  const therapist = createFigure({
-    body: 0x5f8f83,
-    legs: 0x3f4a4a,
-    skin: 0xf2c9a4,
-    hair: 0x2c211c,
-  });
+  const therapist = buildFigure(
+    {
+      body: 0xf5f5f5,
+      legs: 0x2f6f6a,
+      skin: 0xf2c9a4,
+      hair: 0x2c211c,
+    },
+    { therapist: true },
+  ).group;
   therapist.position.set(4.05, 0.12, 1.85);
   therapist.userData['pickId'] = 'player';
   clinic.add(therapist);

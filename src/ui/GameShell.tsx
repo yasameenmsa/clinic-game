@@ -118,10 +118,16 @@ export default function GameShell({
       },
     }, !tutorialDone);
     sessionRef.current = session;
+    if (import.meta.env.DEV) {
+      (window as unknown as { __clinicSession?: ClinicSession }).__clinicSession = session;
+    }
 
     return () => {
       window.clearTimeout(toastTimeout.current);
       sessionRef.current = null;
+      if (import.meta.env.DEV) {
+        delete (window as unknown as { __clinicSession?: ClinicSession }).__clinicSession;
+      }
       session?.dispose();
       view.dispose();
     };

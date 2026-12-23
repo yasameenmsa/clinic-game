@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { LevelDef, LevelEventDef } from '../game/types';
 import { collectPayment } from '../logic/economy';
-import { assignPatientToBed, therapistCanTreat } from '../logic/rules';
+import { assignPatientToBed, sectionCanServe, therapistCanTreat } from '../logic/rules';
 import {
   CLEAN_SECONDS,
   SESSION_SECONDS,
@@ -222,6 +222,9 @@ export class ClinicSession {
   private endedNotified = false;
   private lastFiredEventCount = 0;
   private lastPendingEventId: string | null = null;
+  private autoPlay = false;
+  private autoAccumulator = 0;
+  private timeScale = 1;
 
   constructor(
     root: THREE.Group,
@@ -347,18 +350,73 @@ export class ClinicSession {
     this.selectedId = null;
   }
 
+  /** Dev-only: scripted perfect-click player used for automated demo recordings. */
+  enableAutoPlay(): void {
+    this.autoPlay = true;
+  }
+
+  /** Dev-only: speeds up or slows down the whole simulation for testing. */
+  setTimeScale(scale: number): void {
+    this.timeScale = Math.min(20, Math.max(0.1, scale));
+  }
+
+  private autoStep(): void {
+    if (this.state.status !== 'playing') {
+      return;
+    }
+    const awaitingPayment = this.state.patients.filter(
+      (p) => p.status === 'awaitingPayment',
+    );
+    for (const patient of awaitingPayment) {
+      const entry = this.figures.get(patient.info.id);
+      const spot =
+        CASHIER_SPOTS[awaitingPayment.indexOf(patient) % CASHIER_SPOTS.length];
+      if (
+        entry &&
+        spot &&
+        Math.hypot(entry.group.position.x - spot[0], entry.group.position.z - spot[1]) <=
+          0.85
+      ) {
+        this.collectFor(patient);
+      }
+    }
+    for (const bed of this.state.beds) {
+      if (bed.status === 'dirty') {
+        this.handleBedPick(bed.id);
+      }
+    }
+    if (this.state.patients.some((p) => p.status === 'awaitingBed')) {
+      for (const bed of this.state.beds) {
+        if (bed.status === 'free') {
+          this.handleBedPick(bed.id);
+        }
+      }
+    }
+    if (this.state.patients.some((p) => p.status === 'arrived')) {
+      this.handleReceptionPick();
+    }
+  }
+
   update(dt: number): void {
+    const stepDt = dt * this.timeScale;
     if (this.state.status === 'playing') {
-      tick(this.state, dt);
+      tick(this.state, stepDt);
     }
     this.notifyFiredEvents();
     this.notifyPendingEvent();
-    this.syncFigures(dt);
-    this.syncPlayer(dt);
-    this.syncSecondTherapist(dt);
+    this.syncFigures(stepDt);
+    this.syncPlayer(stepDt);
+    this.syncSecondTherapist(stepDt);
     this.syncBeds();
     this.syncSelection();
     this.syncTutorial();
+    if (this.autoPlay && this.state.status === 'playing') {
+      this.autoAccumulator += stepDt;
+      if (this.autoAccumulator >= 0.2) {
+        this.autoAccumulator = 0;
+        this.autoStep();
+      }
+    }
     this.emitHud(false);
     this.checkEnded();
   }
@@ -511,19 +569,33 @@ export class ClinicSession {
         return;
       }
     }
-    if (patient?.status === 'awaitingBed') {
+    // A registered patient on a free bed: use the explicitly selected one,
+    // otherwise pull the first waiting (seated) patient who fits the bed.
+    const candidate =
+      patient?.status === 'awaitingBed'
+        ? patient
+        : this.state.patients.find(
+            (p) =>
+              p.status === 'awaitingBed' &&
+              sectionCanServe(bed.section, p.info) &&
+              this.state.therapists.some((t) => therapistCanTreat(t, p.info)),
+          );
+    if (candidate) {
       const therapist = [...this.state.therapists]
-        .filter((t) => therapistCanTreat(t, patient.info))
+        .filter((t) => therapistCanTreat(t, candidate.info))
         .sort((a, b) => b.speed - a.speed)[0];
       const result = assignPatientToBed(
         this.state,
-        patient.info.id,
+        candidate.info.id,
         bedId,
         therapist?.id ?? 'player',
       );
       if (result.ok) {
         this.sound('click');
-        if (this.tutorialStep === 'assign' && patient.info.id === this.tutorialPatientId) {
+        if (
+          this.tutorialStep === 'assign' &&
+          candidate.info.id === this.tutorialPatientId
+        ) {
           this.tutorialBedId = bedId;
           this.tutorialStep = 'collect';
         }
@@ -531,6 +603,15 @@ export class ClinicSession {
       } else {
         this.toastError(errorText(result.error));
       }
+      return;
+    }
+    if (bed.status === 'free' && patient?.status !== 'arrived') {
+      const seated = this.state.patients.some((p) => p.status === 'awaitingBed');
+      this.callbacks.onToast(
+        seated
+          ? 'المريض المنتظر في القسم التاني — افتح القسم التاني أو استنى مريض مناسب'
+          : 'مفيش مرضى مستنيين — سجّل مريض جديد عند الاستقبال',
+      );
       return;
     }
     if (patient?.status === 'arrived') {
@@ -580,9 +661,10 @@ export class ClinicSession {
   }
 
   private createFigureEntry(patient: PatientState): FigureEntry {
+    // Outfit colours match the clinic sections: pink for women, blue for men.
     const built = buildFigure({
-      body: patient.info.gender === 'female' ? 0xd98aa5 : 0x7fb6d9,
-      legs: 0x5b4a52,
+      body: patient.info.gender === 'female' ? 0xf29db8 : 0x7fc4e8,
+      legs: patient.info.gender === 'female' ? 0xb85c7c : 0x4a7fa0,
       skin: patient.info.ageGroup === 'child' ? 0xf6cf9f : 0xe8b48c,
       hair: 0x4a3428,
     });
@@ -592,6 +674,15 @@ export class ClinicSession {
     }
     group.position.copy(this.entranceVec);
     group.userData['pickId'] = patient.info.id;
+
+    // Invisible generous tap target around the patient for easy phone picking.
+    const pickProxy = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 8, 6),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }),
+    );
+    pickProxy.position.y = 0.75;
+    pickProxy.userData['pickId'] = patient.info.id;
+    group.add(pickProxy);
 
     const bar = new THREE.Group();
     bar.position.set(0, 1.68, 0);

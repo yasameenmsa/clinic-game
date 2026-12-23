@@ -34,8 +34,15 @@ export function createClinicView(
   scene.background = new THREE.Color(0xf8efec);
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(11, 10, 11);
-  camera.lookAt(0, 0.3, 0);
+  const cameraTarget = new THREE.Vector3(0, 0.3, 0);
+  const cameraOffset = new THREE.Vector3(11, 10, 11);
+
+  /** Pull the camera back on tall/portrait screens so the whole clinic stays visible. */
+  const frameCamera = (aspect: number) => {
+    const fit = aspect < 1.15 ? Math.min(2.3, 1.15 / aspect) : 1;
+    camera.position.copy(cameraTarget).addScaledVector(cameraOffset, fit);
+    camera.lookAt(cameraTarget);
+  };
 
   const hemisphere = new THREE.HemisphereLight(0xfff6ec, 0xd8c8bd, 0.95);
   scene.add(hemisphere);
@@ -76,6 +83,7 @@ export function createClinicView(
     }
     renderer.setSize(width, height);
     camera.aspect = width / height;
+    frameCamera(camera.aspect);
     camera.updateProjectionMatrix();
   };
   resize();

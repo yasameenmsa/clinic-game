@@ -63,7 +63,13 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
   const [selections, setSelections] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     for (const choice of level.choices) {
-      if (choice.kind === 'license' || choice.kind === 'layout') {
+      // Section is derived from the player's gender; license and layout use
+      // their own dedicated controls.
+      if (
+        choice.kind === 'license' ||
+        choice.kind === 'layout' ||
+        choice.kind === 'section'
+      ) {
         continue;
       }
       const first = choice.options[0];
@@ -99,7 +105,12 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
   const selectedOptions = useMemo(
     () =>
       level.choices
-        .filter((choice) => choice.kind !== 'license' && choice.kind !== 'layout')
+        .filter(
+          (choice) =>
+            choice.kind !== 'license' &&
+            choice.kind !== 'layout' &&
+            choice.kind !== 'section',
+        )
         .map((choice) =>
           choice.options.find((option) => option.id === selections[choice.id]),
         ),
@@ -311,6 +322,11 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
         </p>
 
         {level.choices.map((choice) => {
+          // The opened section is always the player's own gender section;
+          // it is never a choice.
+          if (choice.kind === 'section') {
+            return null;
+          }
           if (choice.kind === 'license') {
             return (
               <section key={choice.id}>

@@ -15,6 +15,11 @@ export interface FigureBuild {
   kneePivots: THREE.Group[];
 }
 
+export interface FigureOptions {
+  /** Therapists get a white coat, a teal cap and a chest badge to stand out from patients. */
+  therapist?: boolean;
+}
+
 const DEFAULT_COLORS: FigureColors = {
   body: 0x7a8a99,
   legs: 0x5b4a52,
@@ -23,7 +28,10 @@ const DEFAULT_COLORS: FigureColors = {
 };
 
 /** Simple low-poly person built from primitives; origin at the floor, articulated legs. */
-export function buildFigure(colors: FigureColors = DEFAULT_COLORS): FigureBuild {
+export function buildFigure(
+  colors: FigureColors = DEFAULT_COLORS,
+  options: FigureOptions = {},
+): FigureBuild {
   const group = new THREE.Group();
   const material = (color: number) =>
     new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0 });
@@ -83,9 +91,25 @@ export function buildFigure(colors: FigureColors = DEFAULT_COLORS): FigureBuild 
   hair.castShadow = true;
   group.add(hair);
 
-  return { group, hipPivots, kneePivots };
-}
+  if (options.therapist) {
+    const accent = material(0x0f766e);
+    // Teal cap.
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.1, 16), accent);
+    cap.position.y = 1.53;
+    cap.castShadow = true;
+    group.add(cap);
+    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 0.18), accent);
+    brim.position.set(0, 1.5, 0.2);
+    brim.castShadow = true;
+    group.add(brim);
+    // White coat panel and a small chest badge on the front (+z).
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.5, 0.03), material(0xf5f5f5));
+    panel.position.set(0, 0.79, 0.21);
+    group.add(panel);
+    const badge = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.04), material(0xd96f96));
+    badge.position.set(0, 0.9, 0.225);
+    group.add(badge);
+  }
 
-export function createFigure(colors: FigureColors = DEFAULT_COLORS): THREE.Group {
-  return buildFigure(colors).group;
+  return { group, hipPivots, kneePivots };
 }

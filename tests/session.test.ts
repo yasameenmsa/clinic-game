@@ -70,6 +70,33 @@ describe('entrance figure lifecycle', () => {
   }
 });
 
+describe('bed click auto-assignment', () => {
+  it('pulls the first waiting patient to a free bed without selecting them first', () => {
+    const beds: ClinicLayout['beds'] = [
+      {
+        id: 'bed-1',
+        group: new THREE.Group(),
+        center: [-3, 0.16, -2.5],
+        therapistPosition: [-2.8, 0.16, -1.55],
+        doorwayPosition: [-1.4, 0.16, 1.0],
+      },
+    ];
+    const { session, internals } = makeSession(beds);
+    session.update(0);
+    const patient = internals.state.patients[0];
+    if (!patient) {
+      throw new Error('expected a spawned patient');
+    }
+    patient.status = 'awaitingBed';
+
+    session.handlePick('bed-1');
+
+    expect(patient.status).toBe('inSession');
+    expect(patient.bedId).toBe('bed-1');
+    expect(internals.state.beds[0].status).toBe('occupied');
+  });
+});
+
 describe('cashier routing', () => {
   it('walks a treated patient from the bed to the cashier desk', () => {
     const beds: ClinicLayout['beds'] = [

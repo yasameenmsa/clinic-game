@@ -54,6 +54,15 @@ npm run generate    # regenerate levels 11-100 + levels registry
   primitives, and the loop performs no per-frame allocations.
 - **Minimalist design:** whitespace, one accent color, flat surfaces,
   system font stack (no external assets), large touch targets.
+- **Mobile friendly:** portrait screens pull the isometric camera back so the
+  whole clinic stays visible; buttons are ≥48px (52px compact breakpoint),
+  single-column choice cards under 600px, compact wrapping HUD, safe-area
+  padding, and invisible tap targets around every patient. The map unlocks
+  levels in order across all 10 chapters.
+- **Gameplay shortcuts that make phones easier:** one tap on the reception
+  desk registers the next arrived patient (up to 3 registered at once); one
+  tap on a free bed pulls the first compatible seated patient automatically;
+  payment happens at the cashier desk with an on-head status label.
 - Arabic UI, RTL. Currency: Palestinian pound, shown as **جنيه فلسطيني**, integer
   amounts only.
 - Game logic (`src/logic/`) is pure TypeScript, separate from rendering
