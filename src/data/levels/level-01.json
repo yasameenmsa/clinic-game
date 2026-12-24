@@ -2,7 +2,7 @@
   "id": 1,
   "chapter": 1,
   "title": "افتح عيادتك",
-  "goal": "استقبل 12 مريضًا واجمع 950 جنيه فلسطيني على الأقل خلال 4 دقائق.",
+  "goal": "استقبل 12 مريض واجمع 950 جنيه فلسطيني على الأقل خلال 4 دقايق.",
   "startingBudget": 1000,
   "timeLimit": 240,
   "prices": {
@@ -15,19 +15,31 @@
       "gender": "female",
       "ageGroup": "adult",
       "weight": 0.425,
-      "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"]
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة",
+        "آلام الرقبة"
+      ]
     },
     {
       "gender": "male",
       "ageGroup": "adult",
       "weight": 0.425,
-      "conditions": ["إصابة رياضية", "آلام الرقبة"]
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة",
+        "آلام أسفل الظهر"
+      ]
     },
     {
       "gender": "any",
       "ageGroup": "child",
       "weight": 0.15,
-      "conditions": ["تقوس الرجلين", "تأخر المشي"]
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي",
+        "ضعف التوازن"
+      ]
     }
   ],
   "events": [],
@@ -54,16 +66,34 @@
       "id": "section",
       "kind": "section",
       "options": [
-        { "id": "open-women", "label": "قسم النساء", "openSection": "female" },
-        { "id": "open-men", "label": "قسم الرجال", "openSection": "male" }
+        {
+          "id": "open-women",
+          "label": "قسم النساء",
+          "openSection": "female"
+        },
+        {
+          "id": "open-men",
+          "label": "قسم الرجال",
+          "openSection": "male"
+        }
       ]
     },
     {
       "id": "beds",
       "kind": "beds",
       "options": [
-        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
-        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+        {
+          "id": "one-bed",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "two-beds",
+          "label": "سريرين",
+          "cost": 400,
+          "beds": 2
+        }
       ]
     }
   ],
@@ -76,5 +106,5 @@
     "twoStarsLostMax": 2,
     "threeStarsLostMax": 0
   },
-  "lesson": "الإيجار الأرخص لا يعني ربحًا أقل دائمًا: السرعة الزائدة قد تكلّف أكثر مما تجلب."
+  "lesson": "الإيجار الأرخص مو دايمًا أقل ربح: السرعة الزائدة ممكن تكلّف أكثر مما تجيب."
 }

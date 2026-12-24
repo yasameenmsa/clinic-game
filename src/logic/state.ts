@@ -66,6 +66,10 @@ export interface LevelSetup {
   spawnMultiplierDelaySeconds?: number;
   therapistSpeed?: number;
   hireSpeed?: number;
+  /** Cleaning price override (permanent shop items); defaults to the level price. */
+  cleaningPrice?: number;
+  /** Registration duration override (permanent shop items); defaults to REGISTER_SECONDS. */
+  registrationSeconds?: number;
 }
 
 export interface GameState {
@@ -106,6 +110,8 @@ export interface GameState {
   cashAtWeekStart: number;
   nextWeekAt: number;
   cashflowWeeks: number[];
+  cleaningPrice: number;
+  registrationSeconds: number;
   spawnIntervalSeconds: number;
   nextSpawnAt: number;
   nextPatientSeq: number;
@@ -226,6 +232,11 @@ export function createGame(level: LevelDef, setup: LevelSetup): GameState {
     cashAtWeekStart: level.startingBudget - upfrontCost,
     nextWeekAt: 120,
     cashflowWeeks: [],
+    cleaningPrice: Math.max(0, setup.cleaningPrice ?? level.prices.cleaning),
+    registrationSeconds:
+      setup.registrationSeconds && setup.registrationSeconds > 0
+        ? setup.registrationSeconds
+        : REGISTER_SECONDS,
     spawnIntervalSeconds: setup.spawnIntervalSeconds,
     nextSpawnAt: setup.spawnDelaySeconds ?? 0,
     nextPatientSeq: 0,
@@ -365,7 +376,7 @@ export function tick(state: GameState, dtSeconds: number): void {
         break;
       case 'registering':
         patient.statusElapsed += dtSeconds;
-        if (patient.statusElapsed >= REGISTER_SECONDS) {
+        if (patient.statusElapsed >= state.registrationSeconds) {
           patient.status = 'awaitingBed';
           patient.statusElapsed = 0;
         }

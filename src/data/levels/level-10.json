@@ -2,7 +2,7 @@
   "id": 10,
   "chapter": 1,
   "title": "امتحان الشهر الأول",
-  "goal": "شهر كامل بأربع جولات: ميزانية وتسعير وجهاز وتسويق وأحداث عشوائية. ادفع كل الفواتير واختم بربح صافي.",
+  "goal": "شهر كامل بأربع جولات: ميزانية وتسعير وجهاز وتسويق وأحداث عشوائية. ادفع كل الفواتير واخلص بربح صافي.",
   "startingBudget": 1400,
   "timeLimit": 480,
   "prices": {
@@ -12,9 +12,36 @@
     "salary": 200
   },
   "patientTypes": [
-    { "gender": "female", "ageGroup": "adult", "weight": 0.425, "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"] },
-    { "gender": "male", "ageGroup": "adult", "weight": 0.425, "conditions": ["إصابة رياضية", "آلام الرقبة"] },
-    { "gender": "any", "ageGroup": "child", "weight": 0.15, "conditions": ["تقوس الرجلين", "تأخر المشي"] }
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة",
+        "آلام أسفل الظهر"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي",
+        "ضعف التوازن"
+      ]
+    }
   ],
   "events": [
     {
@@ -23,30 +50,71 @@
       "atSeconds": 120,
       "description": "نهاية الأسبوع الأول: السوق هادي. تستثمر في التسويق ولا توفر السيولة؟",
       "choices": [
-        { "id": "w1-invest", "label": "استثمر في التسويق", "cashDelta": -100, "spawnMultiplier": 0.85, "description": "تدفع 100 جنيه فلسطيني مقابل مرضى أكثر" },
-        { "id": "w1-save", "label": "وفّر السيولة", "description": "متدفعش حاجة وسيب الرصيد زي ما هو" },
-        { "id": "w1-maintain", "label": "صيانة وقائية", "cashDelta": -60, "description": "تدفع 60 جنيه فلسطيني وتتفادى أعطال مفاجئة" }
+        {
+          "id": "w1-invest",
+          "label": "استثمر في التسويق",
+          "cashDelta": -100,
+          "spawnMultiplier": 0.85,
+          "description": "تدفع 100 جنيه فلسطيني مقابل مرضى أكثر"
+        },
+        {
+          "id": "w1-save",
+          "label": "وفّر السيولة",
+          "description": "ما تدفع شي وخلّي الرصيد زي ما هو"
+        },
+        {
+          "id": "w1-maintain",
+          "label": "صيانة وقائية",
+          "cashDelta": -60,
+          "description": "تدفع 60 جنيه فلسطيني وتتفادى أعطال مفاجئة"
+        }
       ]
     },
     {
       "id": "week2",
       "type": "weekly",
       "atSeconds": 240,
-      "description": "نهاية الأسبوع التاني: المنافس نزّل سعره. تغيّر سعر جلستك؟",
+      "description": "نهاية الأسبوع الثاني: المنافس نزّل سعره. بتغيّر سعر جلستك؟",
       "choices": [
-        { "id": "w2-price60", "label": "ارفع السعر لـ60", "sessionPrice": 60, "description": "ربح أعلى لكل جلسة" },
-        { "id": "w2-price50", "label": "خلّي السعر 50", "sessionPrice": 50, "description": "ثبات" },
-        { "id": "w2-price40", "label": "نزّل السعر لـ40", "sessionPrice": 40, "spawnIntervalSeconds": 9, "description": "مرضى أكثر بسعر أقل" }
+        {
+          "id": "w2-price60",
+          "label": "ارفع السعر لـ60",
+          "sessionPrice": 60,
+          "description": "ربح أعلى لكل جلسة"
+        },
+        {
+          "id": "w2-price50",
+          "label": "خلّي السعر 50",
+          "sessionPrice": 50,
+          "description": "ثبات"
+        },
+        {
+          "id": "w2-price40",
+          "label": "نزّل السعر لـ40",
+          "sessionPrice": 40,
+          "spawnIntervalSeconds": 9,
+          "description": "مرضى أكثر بسعر أقل"
+        }
       ]
     },
     {
       "id": "week3",
       "type": "weekly",
       "atSeconds": 360,
-      "description": "نهاية الأسبوع التالت: عرض على جهاز علاجي. تاخده ولا تستنى؟",
+      "description": "نهاية الأسبوع الثالث: عرض على جهاز علاجي. بتاخده ولا بتستنّى؟",
       "choices": [
-        { "id": "w3-device", "label": "خد الجهاز", "cashDelta": -100, "deviceBonus": 20, "description": "تدفع 100 جنيه فلسطيني وتحصل +20 للحالات المناسبة" },
-        { "id": "w3-skip", "label": "استنى الشهر الجاي", "description": "من غير جهاز ومن غير تكلفة" }
+        {
+          "id": "w3-device",
+          "label": "خُد الجهاز",
+          "cashDelta": -100,
+          "deviceBonus": 20,
+          "description": "تدفع 100 جنيه فلسطيني وتحصل +20 للحالات المناسبة"
+        },
+        {
+          "id": "w3-skip",
+          "label": "استنّى الشهر الجاي",
+          "description": "بدون جهاز وبدون تكلفة"
+        }
       ]
     },
     {
@@ -62,16 +130,36 @@
       "id": "rent",
       "kind": "rent",
       "options": [
-        { "id": "rent-a", "label": "المكان أ — أرخص، مرضى أقل", "cost": 350, "spawnIntervalSeconds": 12 },
-        { "id": "rent-b", "label": "المكان ب — أغلى، مرضى أكثر", "cost": 450, "spawnIntervalSeconds": 10 }
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 350,
+          "spawnIntervalSeconds": 12
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 450,
+          "spawnIntervalSeconds": 10
+        }
       ]
     },
     {
       "id": "beds",
       "kind": "beds",
       "options": [
-        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
-        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+        {
+          "id": "one-bed",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "two-beds",
+          "label": "سريرين",
+          "cost": 400,
+          "beds": 2
+        }
       ]
     },
     {
@@ -79,8 +167,18 @@
       "kind": "pricing",
       "title": "سعر الجلسة الافتتاحي",
       "options": [
-        { "id": "price-50", "label": "50 جنيه فلسطيني", "sessionPrice": 50, "description": "متزن" },
-        { "id": "price-60", "label": "60 جنيه فلسطيني", "sessionPrice": 60, "description": "أغلى شوية" }
+        {
+          "id": "price-50",
+          "label": "50 جنيه فلسطيني",
+          "sessionPrice": 50,
+          "description": "متوازن"
+        },
+        {
+          "id": "price-60",
+          "label": "60 جنيه فلسطيني",
+          "sessionPrice": 60,
+          "description": "أغلى شوي"
+        }
       ]
     },
     {
@@ -88,8 +186,20 @@
       "kind": "device",
       "title": "جهاز الشهر",
       "options": [
-        { "id": "rent-device", "label": "استأجر الجهاز", "cost": 150, "deviceBonus": 20, "description": "150 جنيه فلسطيني · +20 للحالات المناسبة" },
-        { "id": "skip", "label": "من غير جهاز", "cost": 0, "deviceBonus": 0, "description": "من غير تكلفة" }
+        {
+          "id": "rent-device",
+          "label": "استأجر الجهاز",
+          "cost": 150,
+          "deviceBonus": 20,
+          "description": "150 جنيه فلسطيني · +20 للحالات المناسبة"
+        },
+        {
+          "id": "skip",
+          "label": "بدون جهاز",
+          "cost": 0,
+          "deviceBonus": 0,
+          "description": "بدون تكلفة"
+        }
       ]
     },
     {
@@ -97,8 +207,21 @@
       "kind": "marketing",
       "title": "تسويق افتتاح الشهر",
       "options": [
-        { "id": "mix", "label": "خليط متوازن", "cost": 300, "spawnMultiplier": 0.7, "spawnDelaySeconds": 45, "description": "300 جنيه فلسطيني · وصول أقوى بعد 45 ثانية" },
-        { "id": "none", "label": "من غير تسويق", "cost": 0, "spawnMultiplier": 1, "description": "اعتمد على السمعة بس" }
+        {
+          "id": "mix",
+          "label": "خليط متوازن",
+          "cost": 300,
+          "spawnMultiplier": 0.7,
+          "spawnDelaySeconds": 45,
+          "description": "300 جنيه فلسطيني · وصول أقوى بعد 45 ثانية"
+        },
+        {
+          "id": "none",
+          "label": "بدون تسويق",
+          "cost": 0,
+          "spawnMultiplier": 1,
+          "description": "اعتمد على السمعة بس"
+        }
       ]
     }
   ],
@@ -114,6 +237,10 @@
     "twoStarsLostMax": 2,
     "threeStarsLostMax": 0
   },
-  "suitableConditions": ["آلام أسفل الظهر", "إصابة رياضية"],
-  "lesson": "الشهر الأول بيعلّمك الحقيقة كلها: قرارات الأسبوع الأول بتفضل/* تدفع أو تكسب في الأسابيع اللي بعدها. راقب التدفق الأسبوعي أول بأول."
+  "suitableConditions": [
+    "آلام أسفل الظهر",
+    "إصابة رياضية",
+    "آلام الرقبة"
+  ],
+  "lesson": "الشهر الأول بيعلّمك الحقيقة كلها: قرارات الأسبوع الأول بتأثّر على اللي بتدفعه أو تكسبه بالأسابيع اللي بعدها. راقب التدفق الأسبوعي أول بأول."
 }

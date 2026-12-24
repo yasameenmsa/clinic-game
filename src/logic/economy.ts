@@ -74,8 +74,8 @@ export function collectPayment(state: GameState, patientId: string): ActionResul
 }
 
 export function applyCleaningCost(state: GameState): void {
-  state.cash -= state.level.prices.cleaning;
-  state.cleaningSpent += state.level.prices.cleaning;
+  state.cash -= state.cleaningPrice;
+  state.cleaningSpent += state.cleaningPrice;
 }
 
 /** Stars (prompt §7): 1 = goal met, 2 = lost ≤ threshold, 3 = lost ≤ lower threshold. */

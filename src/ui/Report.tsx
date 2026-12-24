@@ -3,6 +3,8 @@ import { formatMoney } from './format';
 
 interface ReportProps {
   report: ReportData;
+  nextLevelId: number | null;
+  onNextLevel: () => void;
   onReplay: () => void;
   onMap: () => void;
 }
@@ -16,18 +18,83 @@ function formatIdle(seconds: number): string {
   return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
-export default function Report({ report, onReplay, onMap }: ReportProps) {
+export default function Report({
+  report,
+  nextLevelId,
+  onNextLevel,
+  onReplay,
+  onMap,
+}: ReportProps) {
   const starText = '★'.repeat(report.stars) + '☆'.repeat(3 - report.stars);
 
   return (
     <div className="overlay" role="dialog" aria-label="تقرير المستوى">
       <div className="card overlay__card report">
         <h2 className="section-title">
-          {report.status === 'won' ? 'أحسنت! أكملت المستوى' : 'انتهى الوقت قبل تحقيق الهدف'}
+          {report.status === 'won' ? 'عاش! خلّصت المستوى' : 'خلص الوقت قبل ما تحقق الهدف'}
         </h2>
         <p className="stars" aria-label={`${report.stars} من 3 نجوم`}>
           {starText}
         </p>
+
+        <div className="summary" aria-label="تحقق الأهداف">
+          <span className="section-title">أهداف المستوى</span>
+          <div className="summary__row">
+            <span>🧍 المرضى</span>
+            <span>
+              {report.servedCount}/{report.goals.patientsServed}{' '}
+              <span
+                className={`goal-row__check ${
+                  report.servedCount >= report.goals.patientsServed
+                    ? 'goal-row__check--ok'
+                    : 'goal-row__check--miss'
+                }`}
+              >
+                {report.servedCount >= report.goals.patientsServed ? '✓' : '✗'}
+              </span>
+            </span>
+          </div>
+          <div className="summary__row">
+            <span>💰 المال</span>
+            <span>
+              {formatMoney(report.cash)} / {formatMoney(report.goals.minCash)}{' '}
+              <span
+                className={`goal-row__check ${
+                  report.cash >= report.goals.minCash
+                    ? 'goal-row__check--ok'
+                    : 'goal-row__check--miss'
+                }`}
+              >
+                {report.cash >= report.goals.minCash ? '✓' : '✗'}
+              </span>
+            </span>
+          </div>
+          {report.goals.minProfit !== undefined && (
+            <div className="summary__row">
+              <span>📈 الربح الصافي</span>
+              <span>
+                {formatMoney(report.netProfit)} / {formatMoney(report.goals.minProfit)}{' '}
+                <span
+                  className={`goal-row__check ${
+                    report.netProfit >= report.goals.minProfit
+                      ? 'goal-row__check--ok'
+                      : 'goal-row__check--miss'
+                  }`}
+                >
+                  {report.netProfit >= report.goals.minProfit ? '✓' : '✗'}
+                </span>
+              </span>
+            </div>
+          )}
+          {report.goals.minReputation !== undefined && (
+            <div className="summary__row">
+              <span>⭐ السمعة</span>
+              <span>
+                المطلوب {report.goals.minReputation}% فأعلى
+              </span>
+            </div>
+          )}
+        </div>
 
         <div className="summary">
           <div className="summary__row">
@@ -106,12 +173,30 @@ export default function Report({ report, onReplay, onMap }: ReportProps) {
           <strong>درس المستوى:</strong> {report.lesson}
         </div>
 
-        <button type="button" className="btn btn--primary" onClick={onReplay}>
-          العب مرة أخرى
-        </button>
-        <button type="button" className="btn btn--secondary" onClick={onMap}>
-          خريطة الفصول
-        </button>
+        {report.advice && (
+          <div className="advice-card">
+            <strong>💡 نصيحة للمرة الجاي:</strong> {report.advice}
+          </div>
+        )}
+
+        {report.status === 'won' && nextLevelId !== null ? (
+          <button type="button" className="btn btn--primary" onClick={onNextLevel}>
+            انتقل إلى المرحلة {nextLevelId}
+          </button>
+        ) : report.status === 'won' ? (
+          <button type="button" className="btn btn--primary" onClick={onMap}>
+            خريطة الفصول
+          </button>
+        ) : (
+          <button type="button" className="btn btn--primary" onClick={onReplay}>
+            إعادة المحاولة
+          </button>
+        )}
+        {!(report.status === 'won' && nextLevelId === null) && (
+          <button type="button" className="btn btn--secondary" onClick={onMap}>
+            خريطة الفصول
+          </button>
+        )}
       </div>
     </div>
   );

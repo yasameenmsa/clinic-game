@@ -16,8 +16,9 @@ interface GameShellProps {
   sound: boolean;
   onToggleSound: () => void;
   onRestart: () => void;
+  onNextLevel: () => void;
   onExitMap: () => void;
-  onSaveStars: (stars: number) => void;
+  onLevelFinished: (report: ReportData) => void;
   tutorialDone: boolean;
   onTutorialDone: () => void;
 }
@@ -35,8 +36,9 @@ export default function GameShell({
   sound,
   onToggleSound,
   onRestart,
+  onNextLevel,
   onExitMap,
-  onSaveStars,
+  onLevelFinished,
   tutorialDone,
   onTutorialDone,
 }: GameShellProps) {
@@ -105,7 +107,7 @@ export default function GameShell({
       },
       onEnded: (report) => {
         setEnded(report);
-        onSaveStars(report.stars);
+        onLevelFinished(report);
       },
       onSound: (kind) => playSound(kind),
       onTutorial: (info) => setTutorialInfo(info),
@@ -144,11 +146,11 @@ export default function GameShell({
         break;
       case 'assign':
         tutorialText = tutorialInfo.highlightId.startsWith('bed-')
-          ? 'اخترت المريض! الآن انقر السرير لبدء العلاج'
+          ? 'اخترت المريض! هلق انقر السرير لتبدأ العلاج'
           : 'انقر المريض المسجل ثم انقر سريره';
         break;
       case 'collect':
-        tutorialText = 'المريض خلص الجلسة ورايح للمحاسبة — انقر عليه عند المكتب للدفع';
+        tutorialText = 'المريض خلّص الجلسة ورايح عالمحاسبة — انقر عليه عند المكتب ليدفع';
         break;
       case 'clean':
         tutorialText = 'انقر السرير المتسخ لتنظيفه';
@@ -167,6 +169,8 @@ export default function GameShell({
           servedGoal={level.winRules.patientsServed}
           cashGoal={level.winRules.minCash}
           reputation={hud.reputation}
+          timeLeftSeconds={remaining}
+          timeTotalSeconds={level.timeLimit}
           onPause={() => setPausedBoth(true)}
         />
       )}
@@ -232,7 +236,13 @@ export default function GameShell({
       )}
 
       {ended && !paused && !settingsOpen && (
-        <Report report={ended} onReplay={onRestart} onMap={onExitMap} />
+        <Report
+          report={ended}
+          nextLevelId={level.id < 100 ? level.id + 1 : null}
+          onNextLevel={onNextLevel}
+          onReplay={onRestart}
+          onMap={onExitMap}
+        />
       )}
     </main>
   );

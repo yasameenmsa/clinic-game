@@ -24,9 +24,9 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
       return (
         <main className="page">
           <div className="page__inner">
-            <h1 className="page__title">حدث خطأ غير متوقع</h1>
+            <h1 className="page__title">صار خطأ غير متوقع</h1>
             <p className="page__lead">
-              تقدمك محفوظ على الجهاز. إعادة تحميل الصفحة هترجعك للعبة من غير ما تخسر حاجة.
+              تقدّمك محفوظ على الجهاز. إعادة تحميل الصفحة بترجّعك للعبة بدون ما تخسر شي.
             </p>
             <button
               type="button"

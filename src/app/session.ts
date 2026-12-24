@@ -57,6 +57,9 @@ interface FigureEntry {
   statusSprite: THREE.Sprite | null;
   statusCanvas: HTMLCanvasElement | null;
   statusText: string;
+  conditionSprite: THREE.Sprite | null;
+  conditionCanvas: HTMLCanvasElement | null;
+  conditionText: string;
   lastTimerSeconds: number;
   lastTimerFraction: number;
   target: THREE.Vector3;
@@ -160,6 +163,45 @@ function drawStatusLabel(
   ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
 }
 
+/** English case name shown above each patient (medical terminology practice). */
+export const CONDITION_LABELS_EN: Record<string, string> = {
+  'آلام أسفل الظهر': 'Low Back Pain',
+  'التهاب مفصل الركبة': 'Knee Arthritis',
+  'آلام الرقبة': 'Neck Pain',
+  'إصابة رياضية': 'Sports Injury',
+  'تقوس الرجلين': 'Bow Legs',
+  'تأخر المشي': 'Delayed Walking',
+  'ضعف التوازن': 'Balance Problems',
+};
+
+export function conditionLabelEn(condition: string): string {
+  return CONDITION_LABELS_EN[condition] ?? condition;
+}
+
+function drawConditionLabel(canvas: HTMLCanvasElement, text: string): void {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    return;
+  }
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') {
+    ctx.roundRect(4, 6, canvas.width - 8, canvas.height - 12, 24);
+  } else {
+    ctx.rect(4, 6, canvas.width - 8, canvas.height - 12);
+  }
+  ctx.fillStyle = 'rgba(255,255,255,0.94)';
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#0f766e';
+  ctx.stroke();
+  ctx.fillStyle = '#1f1a1c';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 34px Arial, sans-serif';
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 1);
+}
+
 function dampAngle(current: number, target: number, lambda: number, dt: number): number {
   let delta = target - current;
   while (delta > Math.PI) delta -= Math.PI * 2;
@@ -176,17 +218,17 @@ function moveGroup(group: THREE.Group, target: THREE.Vector3, dt: number, lambda
 function errorText(error: ActionError): string {
   switch (error) {
     case 'gender-section-mismatch':
-      return 'هذا القسم غير مناسب لهذا المريض';
+      return 'هاد المريض مو من هاد القسم';
     case 'gender-therapist-mismatch':
-      return 'المعالج غير مناسب لهذا المريض';
+      return 'المعالج مو مناسب لهاد المريض';
     case 'wrong-bed-status':
-      return 'السرير مشغول أو غير نظيف';
+      return 'السرير مشغول أو مو نظيف';
     case 'wrong-patient-status':
-      return 'لا يمكن تنفيذ هذا الإجراء الآن';
+      return 'ما بصير تعمل هاد الشي هلق';
     case 'level-ended':
-      return 'انتهى المستوى';
+      return 'خلص المستوى';
     default:
-      return 'حدث خطأ، حاول مرة أخرى';
+      return 'صار خطأ، جرّب مرة ثانية';
   }
 }
 
@@ -493,7 +535,7 @@ export class ClinicSession {
         this.sound('click');
         break;
       case 'inSession':
-        this.callbacks.onToast('المريض يتلقى العلاج الآن');
+        this.callbacks.onToast('المريض هلق بجلسة علاج');
         break;
       case 'awaitingPayment':
         this.collectFor(patient);
@@ -521,14 +563,14 @@ export class ClinicSession {
         ? selected
         : this.state.patients.find((p) => p.status === 'arrived');
     if (!candidate) {
-      this.callbacks.onToast('لا يوجد مرضى جدد عند المدخل');
+      this.callbacks.onToast('ما في مرضى جداد عند المدخل');
       return;
     }
     const waitingCount = this.state.patients.filter(
       (p) => p.status === 'registering' || p.status === 'awaitingBed',
     ).length;
     if (waitingCount >= MAX_REGISTERED_WAITING) {
-      this.callbacks.onToast('الاستقبال ممتلئ (3 مرضى) — وزّع المرضى على الأسرة أولًا');
+      this.callbacks.onToast('الاستقبال مليان (3 مرضى) — وزّع المرضى على الأسرّة أولًا');
       return;
     }
     const result = startRegistration(this.state, candidate.info.id);
@@ -609,13 +651,13 @@ export class ClinicSession {
       const seated = this.state.patients.some((p) => p.status === 'awaitingBed');
       this.callbacks.onToast(
         seated
-          ? 'المريض المنتظر في القسم التاني — افتح القسم التاني أو استنى مريض مناسب'
-          : 'مفيش مرضى مستنيين — سجّل مريض جديد عند الاستقبال',
+          ? 'المريض المنتظر في القسم الثاني — افتح القسم الثاني أو استنّى مريض مناسب'
+          : 'ما في مرضى ناطرين — سجّل مريض جديد عند الاستقبال',
       );
       return;
     }
     if (patient?.status === 'arrived') {
-      this.callbacks.onToast('سجّل المريض عند الاستقبال أولًا');
+      this.callbacks.onToast('سجّل المريض عند الاستقبال أول');
       return;
     }
     if (patient?.status === 'awaitingPayment') {
@@ -623,10 +665,10 @@ export class ClinicSession {
       return;
     }
     if (bed.patientId) {
-      this.callbacks.onToast('المريض يتلقى العلاج الآن');
+      this.callbacks.onToast('المريض هلق بجلسة علاج');
       return;
     }
-    this.callbacks.onToast('اختر مريضًا أولًا');
+    this.callbacks.onToast('اختار مريض أول');
   }
 
   private collectFor(patient: PatientState): void {
@@ -706,6 +748,9 @@ export class ClinicSession {
       statusSprite: null,
       statusCanvas: null,
       statusText: '',
+      conditionSprite: null,
+      conditionCanvas: null,
+      conditionText: '',
       lastTimerSeconds: SESSION_SECONDS,
       lastTimerFraction: 1,
       target: this.entranceVec.clone(),
@@ -763,6 +808,32 @@ export class ClinicSession {
     this.root.add(sprite);
     entry.statusSprite = sprite;
     entry.statusCanvas = canvas;
+    return { sprite, canvas };
+  }
+
+  private ensureConditionLabel(
+    entry: FigureEntry,
+  ): { sprite: THREE.Sprite; canvas: HTMLCanvasElement } | null {
+    if (entry.conditionSprite && entry.conditionCanvas) {
+      return { sprite: entry.conditionSprite, canvas: entry.conditionCanvas };
+    }
+    if (typeof document === 'undefined') {
+      return null;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 320;
+    canvas.height = 80;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }),
+    );
+    sprite.scale.set(1.85, 0.46, 1);
+    sprite.renderOrder = 9;
+    sprite.visible = false;
+    this.root.add(sprite);
+    entry.conditionSprite = sprite;
+    entry.conditionCanvas = canvas;
     return { sprite, canvas };
   }
 
@@ -947,6 +1018,33 @@ export class ClinicSession {
         entry.timerSprite.visible = false;
       }
 
+      const showCondition =
+        patient.status === 'arrived' ||
+        patient.status === 'registering' ||
+        patient.status === 'awaitingBed';
+      if (showCondition) {
+        const label = this.ensureConditionLabel(entry);
+        if (label) {
+          const text = conditionLabelEn(patient.info.condition);
+          label.sprite.visible = true;
+          label.sprite.position.set(
+            entry.group.position.x,
+            entry.group.position.y + (patient.info.ageGroup === 'child' ? 1.68 : 2.04),
+            entry.group.position.z,
+          );
+          if (text !== entry.conditionText) {
+            drawConditionLabel(label.canvas, text);
+            entry.conditionText = text;
+            const texture = label.sprite.material.map;
+            if (texture) {
+              texture.needsUpdate = true;
+            }
+          }
+        }
+      } else if (entry.conditionSprite) {
+        entry.conditionSprite.visible = false;
+      }
+
       const showStatus = patient.status === 'awaitingPayment' || patient.status === 'done';
       if (showStatus) {
         const label = this.ensureStatusLabel(entry);
@@ -991,6 +1089,11 @@ export class ClinicSession {
           this.root.remove(entry.statusSprite);
           entry.statusSprite.material.map?.dispose();
           entry.statusSprite.material.dispose();
+        }
+        if (entry.conditionSprite) {
+          this.root.remove(entry.conditionSprite);
+          entry.conditionSprite.material.map?.dispose();
+          entry.conditionSprite.material.dispose();
         }
         entry.group.traverse((node) => {
           if (node instanceof THREE.Mesh) {
@@ -1074,14 +1177,14 @@ export class ClinicSession {
         indicator.progressFill.position.x = -(1 - fraction) * 0.39;
       }
       if (indicator.prevStatus === 'cleaning' && bed.status === 'free') {
-        this.callbacks.onFloating(`−${formatMoney(this.state.level.prices.cleaning)}`);
+        this.callbacks.onFloating(`−${formatMoney(this.state.cleaningPrice)}`);
         this.sound('click');
         if (this.tutorialStep === 'clean' && bed.id === this.tutorialBedId) {
           this.finishTutorial();
         }
       }
       if (indicator.prevStatus !== 'dirty' && bed.status === 'dirty') {
-        this.callbacks.onToast('السرير متسخ — انقر عليه لتنظيفه قبل المريض التالي');
+        this.callbacks.onToast('السرير متسخ — انقر عليه لتنظيفه قبل المريض الجاي');
       }
       indicator.prevStatus = bed.status;
     }

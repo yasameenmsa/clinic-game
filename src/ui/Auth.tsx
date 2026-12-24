@@ -30,18 +30,18 @@ export default function Auth({ hasAccount, initialGender, onCreate, onLogin, onR
       return;
     }
     if (password !== confirm) {
-      setError('كلمة المرور وتأكيدها مش متطابقين');
+      setError('كلمة المرور وتأكيدها ما بيتطابقوا');
       return;
     }
     if (!gender) {
-      setError('اختار جنس شخصيتك الأول');
+      setError('اختار جنس شخصيتك أول شي');
       return;
     }
     setBusy(true);
     try {
       await onCreate(username.trim(), password, gender);
     } catch {
-      setError('المتصفح لا يدعم إنشاء الحساب هنا — جرّب متصفح حديث');
+      setError('المتصفح ما بيدعم إنشاء الحساب هون — جرّب متصفح جديد');
       setBusy(false);
     }
   };
@@ -52,7 +52,7 @@ export default function Auth({ hasAccount, initialGender, onCreate, onLogin, onR
     const ok = await onLogin(username.trim(), password);
     setBusy(false);
     if (!ok) {
-      setError('بيانات الدخول غير صحيحة');
+      setError('اسم المستخدم أو كلمة المرور غلط');
     }
   };
 
@@ -60,7 +60,7 @@ export default function Auth({ hasAccount, initialGender, onCreate, onLogin, onR
     <main className="page">
       <div className="page__inner">
         <h1 className="page__title">إدارة العيادة</h1>
-        <p className="page__lead">سجّل دخولك عشان تقدمك ونجومك يفضلوا محفوظين على جهازك.</p>
+        <p className="page__lead">سجّل دخولك مشان تقدّمك ونجومك يضلّوا محفوظين على جهازك.</p>
 
         {hasAccount && (
           <div className="choice-grid">
@@ -153,8 +153,8 @@ export default function Auth({ hasAccount, initialGender, onCreate, onLogin, onR
             </button>
             {hasAccount && (
               <p className="page__lead">
-                ملحوظة: إنشاء حساب جديد هنا يستخدم نفس تقدمك المحفوظ على الجهاز حاليًا، لكن باسم
-                وكلمة مرور جديدين للدخول بعد كده.
+                ملاحظة: إنشاء حساب جديد هون بيستخدم نفس تقدّمك المحفوظ على الجهاز هلق، بس باسم
+                وكلمة مرور جداد للدخول بعدين.
               </p>
             )}
           </>
@@ -200,11 +200,11 @@ export default function Auth({ hasAccount, initialGender, onCreate, onLogin, onR
           (confirmReset ? (
             <div className="card">
               <p className="page__lead">
-                حذف الحساب هيمسح تقدمك ونجومك من الجهاز نهائيًا. متأكد؟
+                حذف الحساب رح يمسح تقدّمك ونجومك من الجهاز نهائيًا. متأكد؟
               </p>
               <div className="choice-grid">
                 <button type="button" className="btn btn--secondary" onClick={onReset}>
-                  أيوه، احذف كل حاجة
+                  أه، احذف كل شي
                 </button>
                 <button
                   type="button"

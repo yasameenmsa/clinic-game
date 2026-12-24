@@ -2,7 +2,7 @@
   "id": 5,
   "chapter": 1,
   "title": "الترخيص",
-  "goal": "كمّل قائمة الترخيص كلها عشان تعدي التفتيش، وبعدين اخدم 12 مريضًا.",
+  "goal": "كمّل قائمة الترخيص كلها مشان تعدّي التفتيش، وبعدين اخدم 12 مريض.",
   "startingBudget": 1200,
   "timeLimit": 240,
   "prices": {
@@ -12,16 +12,43 @@
     "spawnIntervalSeconds": 14
   },
   "patientTypes": [
-    { "gender": "female", "ageGroup": "adult", "weight": 0.425, "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"] },
-    { "gender": "male", "ageGroup": "adult", "weight": 0.425, "conditions": ["إصابة رياضية", "آلام الرقبة"] },
-    { "gender": "any", "ageGroup": "child", "weight": 0.15, "conditions": ["تقوس الرجلين", "تأخر المشي"] }
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة",
+        "آلام أسفل الظهر"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي",
+        "ضعف التوازن"
+      ]
+    }
   ],
   "events": [
     {
       "id": "inspection",
       "type": "inspection",
       "atSeconds": 120,
-      "description": "التفتيش وصل ولقى نواقص في الترخيص — غرامة 200 جنيه فلسطيني",
+      "description": "التفتيش وصل ولقى نواقص بالترخيص — غرامة 200 جنيه فلسطيني",
       "cashDelta": -200,
       "onlyIfLicenseMissing": true
     }
@@ -31,16 +58,36 @@
       "id": "rent",
       "kind": "rent",
       "options": [
-        { "id": "rent-a", "label": "المكان أ — أرخص، مرضى أقل", "cost": 300, "spawnIntervalSeconds": 14 },
-        { "id": "rent-b", "label": "المكان ب — أغلى، مرضى أكثر", "cost": 450, "spawnIntervalSeconds": 10 }
+        {
+          "id": "rent-a",
+          "label": "المكان أ — أرخص، مرضى أقل",
+          "cost": 300,
+          "spawnIntervalSeconds": 14
+        },
+        {
+          "id": "rent-b",
+          "label": "المكان ب — أغلى، مرضى أكثر",
+          "cost": 450,
+          "spawnIntervalSeconds": 10
+        }
       ]
     },
     {
       "id": "beds",
       "kind": "beds",
       "options": [
-        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
-        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+        {
+          "id": "one-bed",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "two-beds",
+          "label": "سريرين",
+          "cost": 400,
+          "beds": 2
+        }
       ]
     },
     {
@@ -48,9 +95,27 @@
       "kind": "license",
       "title": "قائمة الترخيص",
       "options": [
-        { "id": "safety", "label": "معايير السلامة", "cost": 150, "spawnDelaySeconds": 20, "description": "سلامة المكان والأسرة — 150 جنيه فلسطيني · انتظار 20 ثانية" },
-        { "id": "hygiene", "label": "النظافة والتعقيم", "cost": 100, "spawnDelaySeconds": 15, "description": "تعقيم ونظافة يومية — 100 جنيه فلسطيني · انتظار 15 ثانية" },
-        { "id": "records", "label": "سجلات المرضى", "cost": 80, "spawnDelaySeconds": 10, "description": "ملفات وسجلات منظمة — 80 جنيه فلسطيني · انتظار 10 ثانية" }
+        {
+          "id": "safety",
+          "label": "معايير السلامة",
+          "cost": 150,
+          "spawnDelaySeconds": 20,
+          "description": "سلامة المكان والأسرّة — 150 جنيه فلسطيني · انتظار 20 ثانية"
+        },
+        {
+          "id": "hygiene",
+          "label": "النظافة والتعقيم",
+          "cost": 100,
+          "spawnDelaySeconds": 15,
+          "description": "تعقيم ونظافة يومية — 100 جنيه فلسطيني · انتظار 15 ثانية"
+        },
+        {
+          "id": "records",
+          "label": "سجلات المرضى",
+          "cost": 80,
+          "spawnDelaySeconds": 10,
+          "description": "ملفات وسجلات منظمة — 80 جنيه فلسطيني · انتظار 10 ثانية"
+        }
       ]
     }
   ],
@@ -64,5 +129,5 @@
     "twoStarsLostMax": 2,
     "threeStarsLostMax": 0
   },
-  "lesson": "الترخيص مش ورق وخلاص: بند واحد ناقص بيحوّل التفتيش لغرامة، والتوفير هنا أغلى من الالتزام."
+  "lesson": "الترخيص مو بس ورق: بند واحد ناقص بيحوّل التفتيش لغرامة، والتوفير هون أغلى من الالتزام."
 }
