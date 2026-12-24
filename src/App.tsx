@@ -12,7 +12,8 @@ import {
   persistSession,
   verifyLogin,
   withGender,
-  withLevelStars,
+  withLevelResult,
+  withPurchasedItem,
   withSound,
   withTutorialDone,
   type SaveData,
@@ -25,10 +26,11 @@ import Help from './ui/Help';
 import Menu from './ui/Menu';
 import Settings from './ui/Settings';
 import Setup from './ui/Setup';
+import Shop from './ui/Shop';
 import SignIn from './ui/SignIn';
 import { LEVELS } from './data/levels';
 
-type Screen = 'signin' | 'menu' | 'help' | 'map' | 'setup' | 'game';
+type Screen = 'signin' | 'menu' | 'help' | 'shop' | 'map' | 'setup' | 'game';
 
 interface StoredSetup extends LevelSetup {
   startingCash: number;
@@ -67,15 +69,29 @@ export default function App() {
     .filter((id) => id === 1 || (save.progress.stars[String(id - 1)] ?? 0) > 0);
 
   const startLevel = (setup: LevelSetup) => {
-    setStoredSetup({
+    // Permanent shop purchases stay active in every level.
+    const owned = new Set(save.ownedItems ?? []);
+    const boosted: LevelSetup = {
       ...setup,
+      patienceBonus: (setup.patienceBonus ?? 0) + (owned.has('chairs') ? 3 : 0),
+      deviceBonus: (setup.deviceBonus ?? 0) + (owned.has('device') ? 10 : 0),
+      therapistSpeed: owned.has('light')
+        ? (setup.therapistSpeed ?? 1) * 1.1
+        : setup.therapistSpeed,
+      cleaningPrice: owned.has('sterilizer')
+        ? Math.max(1, LEVEL.prices.cleaning - 2)
+        : setup.cleaningPrice,
+      registrationSeconds: owned.has('records') ? 1.2 : setup.registrationSeconds,
+    };
+    setStoredSetup({
+      ...boosted,
       startingCash:
         LEVEL.startingBudget -
-        setup.rentCost -
-        setup.beds * LEVEL.prices.bed -
-        (setup.extraEquipmentCost ?? 0) -
-        (setup.salariesCost ?? 0) -
-        (setup.upfrontFees ?? 0),
+        boosted.rentCost -
+        boosted.beds * LEVEL.prices.bed -
+        (boosted.extraEquipmentCost ?? 0) -
+        (boosted.salariesCost ?? 0) -
+        (boosted.upfrontFees ?? 0),
     });
     setScreen('game');
   };
@@ -138,8 +154,11 @@ export default function App() {
           gender={gender}
           username={loadAuth()?.username ?? ''}
           totalStars={Object.values(save.progress.stars).reduce((sum, n) => sum + n, 0)}
+          wallet={save.wallet ?? 0}
+          ownedCount={(save.ownedItems ?? []).length}
           onPlay={() => setScreen('map')}
           onHelp={() => setScreen('help')}
+          onShop={() => setScreen('shop')}
           onSettings={() => setSettingsOpen(true)}
           onLogout={() => {
             clearSession();
@@ -165,6 +184,19 @@ export default function App() {
     return <Help onBack={() => setScreen('menu')} />;
   }
 
+  if (screen === 'shop') {
+    return (
+      <Shop
+        wallet={save.wallet ?? 0}
+        ownedItems={save.ownedItems ?? []}
+        onBack={() => setScreen('menu')}
+        onBuy={(item) =>
+          applySave((prev) => withPurchasedItem(prev, item.id, item.price) ?? prev)
+        }
+      />
+    );
+  }
+
   if (screen === 'map') {
     return (
       <ChapterMap
@@ -184,6 +216,7 @@ export default function App() {
       <Setup
         level={LEVEL}
         playerGender={gender}
+        ownedItems={save.ownedItems ?? []}
         onBack={() => setScreen('map')}
         onStart={startLevel}
       />
@@ -195,6 +228,7 @@ export default function App() {
       <Setup
         level={LEVEL}
         playerGender={gender}
+        ownedItems={save.ownedItems ?? []}
         onBack={() => setScreen('map')}
         onStart={startLevel}
       />
@@ -209,8 +243,14 @@ export default function App() {
       sound={save.settings.sound}
       onToggleSound={toggleSound}
       onRestart={() => setScreen('setup')}
+      onNextLevel={() => {
+        setSelectedLevelId(LEVEL.id + 1);
+        setScreen('setup');
+      }}
       onExitMap={() => setScreen('map')}
-      onSaveStars={(stars) => applySave((prev) => withLevelStars(prev, LEVEL.id, stars))}
+      onLevelFinished={(report) =>
+        applySave((prev) => withLevelResult(prev, LEVEL.id, report.stars, report.netProfit))
+      }
       tutorialDone={save.tutorialDone}
       onTutorialDone={() => applySave((prev) => withTutorialDone(prev))}
       />

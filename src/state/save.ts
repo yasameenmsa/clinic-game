@@ -6,6 +6,10 @@ export interface SaveData {
   settings: { sound: boolean };
   progress: { stars: Record<string, number> };
   tutorialDone: boolean;
+  /** Permanent shop points earned by winning levels (see withLevelResult). */
+  wallet?: number;
+  /** Permanent shop purchases that stay active in every level. */
+  ownedItems?: string[];
 }
 
 const SAVE_KEY = 'clinic-game-save-v1';
@@ -150,6 +154,8 @@ function defaultSave(): SaveData {
     settings: { sound: true },
     progress: { stars: {} },
     tutorialDone: false,
+    wallet: 0,
+    ownedItems: [],
   };
 }
 
@@ -179,12 +185,21 @@ export function loadSave(): SaveData {
         }
       }
     }
+    const wallet =
+      typeof parsed.wallet === 'number' && Number.isFinite(parsed.wallet) && parsed.wallet > 0
+        ? Math.floor(parsed.wallet)
+        : 0;
+    const ownedItems = Array.isArray(parsed.ownedItems)
+      ? [...new Set(parsed.ownedItems.filter((id): id is string => typeof id === 'string'))]
+      : [];
     return {
       version: 1,
       profile,
       settings: { sound },
       progress: { stars },
       tutorialDone: parsed.tutorialDone === true,
+      wallet,
+      ownedItems,
     };
   } catch {
     return defaultSave();
@@ -221,4 +236,44 @@ export function withLevelStars(data: SaveData, levelId: number, stars: number): 
     ...data,
     progress: { stars: { ...data.progress.stars, [key]: stars } },
   };
+}
+
+/** Points awarded for a newly improved star result (first win also banks the net profit). */
+export function walletAwardFor(previousStars: number, stars: number, netProfit: number): number {
+  if (stars <= previousStars) {
+    return 0;
+  }
+  const starPoints = (stars - previousStars) * 60;
+  const profitPoints = previousStars === 0 ? Math.max(0, Math.floor(netProfit)) : 0;
+  return starPoints + profitPoints;
+}
+
+/** Record a finished level: stars (best kept) plus permanent shop points on improvement. */
+export function withLevelResult(
+  data: SaveData,
+  levelId: number,
+  stars: number,
+  netProfit: number,
+): SaveData {
+  const previous = data.progress.stars[String(levelId)] ?? 0;
+  const award = walletAwardFor(previous, stars, netProfit);
+  const withStars = withLevelStars(data, levelId, stars);
+  if (award <= 0) {
+    return withStars;
+  }
+  return { ...withStars, wallet: (data.wallet ?? 0) + award };
+}
+
+/** Buy a permanent shop item; returns null when already owned or unaffordable. */
+export function withPurchasedItem(
+  data: SaveData,
+  itemId: string,
+  price: number,
+): SaveData | null {
+  const owned = data.ownedItems ?? [];
+  const wallet = data.wallet ?? 0;
+  if (owned.includes(itemId) || wallet < price) {
+    return null;
+  }
+  return { ...data, wallet: wallet - price, ownedItems: [...owned, itemId] };
 }

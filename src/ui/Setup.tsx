@@ -3,15 +3,18 @@ import type { ChoiceOptionDef, Gender, LevelChoiceDef, LevelDef } from '../game/
 import type { LevelSetup } from '../logic/state';
 import { formatMoney } from './format';
 
+import { SHOP_ITEMS } from './Shop';
+
 interface SetupProps {
   level: LevelDef;
   playerGender: Gender;
+  ownedItems?: string[];
   onBack: () => void;
   onStart: (setup: LevelSetup) => void;
 }
 
 const GROUP_TITLES: Record<LevelChoiceDef['kind'], string> = {
-  rent: 'اختر المكان (الإيجار)',
+  rent: 'اختار المكان (الإيجار)',
   beds: 'الأسرة',
   section: 'القسم',
   secondSection: 'القسم الثاني',
@@ -59,7 +62,13 @@ function optionDetail(option: ChoiceOptionDef, kind: LevelChoiceDef['kind']): st
   }
 }
 
-export default function Setup({ level, playerGender, onBack, onStart }: SetupProps) {
+export default function Setup({
+  level,
+  playerGender,
+  ownedItems = [],
+  onBack,
+  onStart,
+}: SetupProps) {
   const [selections, setSelections] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     for (const choice of level.choices) {
@@ -263,6 +272,80 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
 
   const hasSecondSectionChoice = level.choices.some((c) => c.kind === 'secondSection');
 
+  // Warnings for costly/risky selections, shown before opening the clinic.
+  const warnings: string[] = [];
+  for (const choice of level.choices) {
+    if (choice.kind === 'license' || choice.kind === 'layout' || choice.kind === 'section') {
+      continue;
+    }
+    const selected = choice.options.find((option) => option.id === selections[choice.id]);
+    if (!selected || choice.options.length < 2) {
+      continue;
+    }
+    if (choice.kind === 'rent') {
+      const minSpawn = Math.min(
+        ...choice.options.map((option) => option.spawnIntervalSeconds ?? Number.POSITIVE_INFINITY),
+      );
+      if (selected.spawnIntervalSeconds === minSpawn) {
+        warnings.push(
+          'المكان الأغلى والأسرع: مرضى أكثر بسرعة — اذا ما لحقت تسجّل وتوزّع على طول رح يمشي منهم ناس زعلانة وتخسر سمعة. جرّب الأرخص اذا الميزانية ضيقة.',
+        );
+      }
+    } else if (choice.kind === 'beds') {
+      const maxBeds = Math.max(...choice.options.map((option) => option.beds ?? 0));
+      if ((selected.beds ?? 0) === maxBeds && maxBeds > 1) {
+        warnings.push(
+          'أكبر عدد أسرّة بياكل ميزانية البداية: كل سرير زيادة لازم يشتغل بسرعة، والا تكلفته بتطلع من جيبتك من غير دخل.',
+        );
+      }
+    } else if (choice.kind === 'device') {
+      const maxCost = Math.max(...choice.options.map((option) => option.cost ?? 0));
+      if (selected.id === 'buy' || ((selected.cost ?? 0) === maxCost && maxCost > 0)) {
+        warnings.push(
+          'شراء الجهاز كامل كلفة عالية من البداية: لازم دخل حالاته المناسبة يغطيها، والاستئجار أأمن لما الطلب مو مضمون.',
+        );
+      }
+    } else if (choice.kind === 'pricing') {
+      const prices = choice.options
+        .map((option) => option.sessionPrice)
+        .filter((price): price is number => price !== undefined);
+      if (prices.length > 0 && selected.sessionPrice === Math.max(...prices)) {
+        warnings.push(
+          'السعر الأعلى: مرضى أقل وصبر أقل — الربح بييجي من الهامش، بس ممكن العدد ما يلحق يغطي الهدف.',
+        );
+      }
+    } else if (choice.kind === 'lease') {
+      const penalty = (option: ChoiceOptionDef) =>
+        (option.maintenance ?? 0) + (option.exitPenalty ?? 0);
+      const maxPenalty = Math.max(...choice.options.map(penalty));
+      if (penalty(selected) === maxPenalty && maxPenalty > 0) {
+        warnings.push(
+          'بندو الصيانة والخروج غاليين: أرخص إيجار على الورق ممكن يطلع أغلى عقد فعليًا — اقرأ البنود الصغيرة.',
+        );
+      }
+    } else if (choice.kind === 'marketing') {
+      const maxCost = Math.max(...choice.options.map((option) => option.cost ?? 0));
+      if ((selected.cost ?? 0) === maxCost && maxCost > 0) {
+        warnings.push(
+          'أكبر ميزانية تسويق: احسب تكلفة المريض الواحد — اذا أغلى من ربح الجلسة، الحملة بتخسّرك.',
+        );
+      }
+    } else if (choice.kind === 'secondSection' && selected.hireOtherGender) {
+      warnings.push(
+        'القسم الثاني التزام ثابت (راتب معالج): تأكد الطلب بيغطي الراتب قبل ما توظّف.',
+      );
+    }
+  }
+  if (remaining < level.startingBudget * 0.2) {
+    warnings.push(
+      'المتبقي قليل: خلّي احتياطي للتنظيف والطوارئ — الميزانية اللي بتخلص من أولها بتخنقك بسرعة.',
+    );
+  }
+
+  const ownedNames = SHOP_ITEMS.filter((item) => ownedItems.includes(item.id)).map(
+    (item) => item.name,
+  );
+
   const toggleLicense = (optionId: string) => {
     setLicenseSelected((prev) => {
       const next = new Set(prev);
@@ -304,7 +387,7 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
         </h1>
         <p className="page__lead">{level.goal}</p>
         <p className="page__lead">
-          الميزانية {formatMoney(level.startingBudget)} · الوقت {level.timeLimit / 60} دقائق ·
+          الميزانية {formatMoney(level.startingBudget)} · الوقت {level.timeLimit / 60} دقايق ·
           الجلسة {formatMoney(sessionPrice)}
         </p>
 
@@ -317,9 +400,14 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
         </div>
         <p className="page__lead">
           {hasSecondSectionChoice
-            ? 'تقدر تفتح القسم التاني دلوقتي بتوظيف معالج من الجنس التاني.'
-            : 'القسم الآخر يُفتح لاحقًا بتوظيف معالج من الجنس الآخر — وهو درسك في المستوى الثاني.'}
+            ? 'بتقدر تفتح القسم الثاني هلق بتوظيف معالج من الجنس الثاني.'
+            : 'القسم الثاني بينفتح بعدين لما توظّف معالج من الجنس الثاني — وهاد درسك بالمستوى الثاني.'}
         </p>
+        {ownedNames.length > 0 && (
+          <div className="advice-card">
+            🛒 مشترياتك الدائمة شغالة بهالمرحلة: {ownedNames.join(' · ')}
+          </div>
+        )}
 
         {level.choices.map((choice) => {
           // The opened section is always the player's own gender section;
@@ -332,7 +420,7 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
               <section key={choice.id}>
                 <h2 className="section-title">{choice.title ?? GROUP_TITLES[choice.kind]}</h2>
                 <p className="page__lead">
-                  علّم على البنود اللي هتنفذها. لو نقص بند، التفتيش ممكن يغرّمك.
+                  علّم على البنود اللي رح تنفّذها. لو نقص بند، التفتيش ممكن يغرّمك.
                 </p>
                 <div className="choice-grid">
                   {choice.options.map((option) => {
@@ -369,8 +457,8 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
               <section key={choice.id}>
                 <h2 className="section-title">{choice.title ?? GROUP_TITLES[choice.kind]}</h2>
                 <p className="page__lead">
-                  اختار عنصر وبعدين انقر خلية على الشبكة عشان تحطه. قرب الأسرة من الاستقبال
-                  يقلل مشي المريض ويزوّد صبره.
+                  اختار عنصر وبعدين انقر على خلية بالشبكة مشان تحطّه. قرّب الأسرّة من الاستقبال
+                  لتقلل مشي المريض وتزيد صبره.
                 </p>
                 <div className="layout-items">
                   {layoutItems.map((item) => (
@@ -409,11 +497,11 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
                 </div>
                 {layoutAvgDistance !== null ? (
                   <p className="page__lead">
-                    متوسط مسافة الاستقبال للأسرة: {layoutAvgDistance.toFixed(1)} خلية — تأثير
+                    متوسط المسافة من الاستقبال للأسرّة: {layoutAvgDistance.toFixed(1)} خلية — تأثير
                     الصبر: {patienceBonus >= 0 ? `+${patienceBonus}` : patienceBonus} ثانية
                   </p>
                 ) : (
-                  <p className="page__lead">وزّع كل العناصر على الشبكة عشان تبدأ.</p>
+                  <p className="page__lead">وزّع كل العناصر على الشبكة مشان تبدأ.</p>
                 )}
               </section>
             );
@@ -446,6 +534,17 @@ export default function Setup({ level, playerGender, onBack, onStart }: SetupPro
             </section>
           );
         })}
+
+        {warnings.length > 0 && (
+          <div className="advice-card">
+            <strong>⚠️ تنبيهات قبل ما تفتح:</strong>
+            <ul className="advice-list">
+              {warnings.map((warning) => (
+                <li key={warning}>{warning}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="card summary">
           <div className="summary__row">

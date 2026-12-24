@@ -2,7 +2,7 @@
   "id": 4,
   "chapter": 1,
   "title": "العقد",
-  "goal": "قارن عقود الإيجار بعناية، وبعدين اختم الوقت برصيد 900 جنيه فلسطيني على الأقل.",
+  "goal": "قارن عقود الإيجار منيح، وبعدين خلّص الوقت برصيد 900 جنيه فلسطيني على الأقل.",
   "startingBudget": 1500,
   "timeLimit": 240,
   "prices": {
@@ -16,19 +16,31 @@
       "gender": "female",
       "ageGroup": "adult",
       "weight": 0.425,
-      "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"]
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة",
+        "آلام الرقبة"
+      ]
     },
     {
       "gender": "male",
       "ageGroup": "adult",
       "weight": 0.425,
-      "conditions": ["إصابة رياضية", "آلام الرقبة"]
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة",
+        "آلام أسفل الظهر"
+      ]
     },
     {
       "gender": "any",
       "ageGroup": "child",
       "weight": 0.15,
-      "conditions": ["تقوس الرجلين", "تأخر المشي"]
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي",
+        "ضعف التوازن"
+      ]
     }
   ],
   "events": [
@@ -36,7 +48,7 @@
       "id": "clause-event",
       "type": "clause",
       "atSeconds": 90,
-      "description": "ظهرت بنود العقد: رسوم صيانة وبند خروج اتفعّلوا حسب عقدك",
+      "description": "ظهرت بنود العقد: رسوم الصيانة وبند الخروج انحسبوا حسب عقدك",
       "conditionalCashDelta": {
         "lease-a": -50,
         "lease-b": -150,
@@ -58,7 +70,7 @@
           "spawnIntervalSeconds": 13,
           "maintenance": 50,
           "exitPenalty": 0,
-          "description": "مقدم 100 · إيجار 350 · صيانة بسيطة · مفيش غرامة خروج"
+          "description": "مقدم 100 · إيجار 350 · صيانة بسيطة · ما في غرامة خروج"
         },
         {
           "id": "lease-b",
@@ -72,13 +84,13 @@
         },
         {
           "id": "lease-c",
-          "label": "عقد من غير مقدم",
+          "label": "عقد بدون مقدم",
           "cost": 0,
           "rent": 420,
           "spawnIntervalSeconds": 15,
           "maintenance": 250,
           "exitPenalty": 300,
-          "description": "من غير مقدم · إيجار 420 · مرضى أقل · والصيانة والخروج أغلى حاجة"
+          "description": "بدون مقدم · إيجار 420 · مرضى أقل · والصيانة والخروج أغلى شي"
         }
       ]
     },
@@ -86,8 +98,18 @@
       "id": "beds",
       "kind": "beds",
       "options": [
-        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
-        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+        {
+          "id": "one-bed",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "two-beds",
+          "label": "سريرين",
+          "cost": 400,
+          "beds": 2
+        }
       ]
     }
   ],
@@ -101,5 +123,5 @@
     "twoStarsLostMax": 2,
     "threeStarsLostMax": 0
   },
-  "lesson": "أرخص إيجار على الورق ممكن يبقى أغلى عقد في الحقيقة لما تقرأ بنود الصيانة والخروج."
+  "lesson": "أرخص إيجار على الورق ممكن يطلع أغلى عقد فعليًا لما تقرأ بنود الصيانة والخروج."
 }

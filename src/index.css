@@ -349,6 +349,118 @@ body {
   background: rgba(255, 255, 255, 0.92);
 }
 
+/* ---------- visual goal tracker (Farming-Frenzy style) ---------- */
+
+.hud__goals {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #ead9d4;
+  border-radius: 16px;
+  padding: 8px 12px;
+  min-width: min(340px, 72vw);
+  box-shadow: 0 2px 10px rgba(74, 43, 54, 0.08);
+}
+
+.hud__goal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4a2b36;
+  white-space: nowrap;
+}
+
+.hud__goal-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hud__goal-label {
+  min-width: 52px;
+}
+
+.hud__bar {
+  flex: 1;
+  min-width: 64px;
+  height: 9px;
+  background: #efe0da;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hud__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.hud__bar-fill--patients {
+  background: #d96f96;
+}
+
+.hud__bar-fill--cash {
+  background: #0f766e;
+}
+
+.hud__bar-fill--reputation {
+  background: #e0a100;
+}
+
+.hud__bar-fill--time {
+  background: #4f9dbd;
+}
+
+.hud__goal-value {
+  font-weight: 600;
+  color: #6b5560;
+}
+
+/* ---------- shop & advice cards ---------- */
+
+.shop-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.advice-card {
+  background: #fff7e8;
+  border: 1px solid #f0dcb0;
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #6b4e12;
+  line-height: 1.75;
+}
+
+.advice-card strong {
+  color: #4a3508;
+}
+
+.advice-list {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.goal-row__check {
+  font-weight: 800;
+}
+
+.goal-row__check--ok {
+  color: #0f766e;
+}
+
+.goal-row__check--miss {
+  color: #b42318;
+}
+
 /* ---------- overlays ---------- */
 
 .overlay {
@@ -616,6 +728,19 @@ body {
   .hud__chip {
     font-size: 0.72rem;
     padding: 5px 9px;
+  }
+
+  .hud__goals {
+    min-width: min(300px, 74vw);
+    padding: 7px 10px;
+  }
+
+  .hud__goal {
+    font-size: 0.74rem;
+  }
+
+  .hud__goal-label {
+    min-width: 44px;
   }
 
   .hud__pause {

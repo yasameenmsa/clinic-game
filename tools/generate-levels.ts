@@ -15,9 +15,9 @@ import type {
  */
 
 const PATIENT_TYPES = [
-  { gender: 'female', ageGroup: 'adult', weight: 0.425, conditions: ['آلام أسفل الظهر', 'التهاب مفصل الركبة'] },
-  { gender: 'male', ageGroup: 'adult', weight: 0.425, conditions: ['إصابة رياضية', 'آلام الرقبة'] },
-  { gender: 'any', ageGroup: 'child', weight: 0.15, conditions: ['تقوس الرجلين', 'تأخر المشي'] },
+  { gender: 'female', ageGroup: 'adult', weight: 0.425, conditions: ['آلام أسفل الظهر', 'التهاب مفصل الركبة', 'آلام الرقبة'] },
+  { gender: 'male', ageGroup: 'adult', weight: 0.425, conditions: ['إصابة رياضية', 'آلام الرقبة', 'آلام أسفل الظهر'] },
+  { gender: 'any', ageGroup: 'child', weight: 0.15, conditions: ['تقوس الرجلين', 'تأخر المشي', 'ضعف التوازن'] },
 ] as LevelDef['patientTypes'];
 
 const STAR_RULES = { oneStar: 'goal met', twoStarsLostMax: 2, threeStarsLostMax: 0 };
@@ -81,7 +81,7 @@ function rentChoice(base: number, spawnA: number, spawnB: number): LevelChoiceDe
 }
 
 function bedsChoice(maxBeds: number): LevelChoiceDef {
-  const labels = ['سرير واحد', 'سريران', '3 أسرّة'];
+  const labels = ['سرير واحد', 'سريرين', '٣ أسرّة'];
   return {
     id: 'beds',
     kind: 'beds',
@@ -100,7 +100,7 @@ function secondSectionChoice(salary: number, title = 'القسم الثاني'):
     kind: 'secondSection',
     title,
     options: [
-      { id: 'closed', label: 'من غير القسم الثاني', cost: 0, description: 'مرضى الجنس الآخر هييجوا ومش هتقدر تعالجهم' },
+      { id: 'closed', label: 'بدون القسم الثاني', cost: 0, description: 'مرضى الجنس الثاني رح يجوا وما رح تقدر تعالجهم' },
       {
         id: 'open-second',
         label: 'افتح القسم الثاني (تقسيم + سرير + معالج)',
@@ -108,7 +108,7 @@ function secondSectionChoice(salary: number, title = 'القسم الثاني'):
         salaryCost: salary,
         hireOtherGender: true,
         speedMultiplier: 1.15,
-        description: `تقسيم 100 + سرير 200 + راتب معالج ${salary} جنيه فلسطيني — أنت تفضل في قسمك`,
+        description: `تقسيم 100 + سرير 200 + راتب معالج ${salary} جنيه فلسطيني — إنت تضل بقسمك`,
       },
     ],
   };
@@ -141,7 +141,7 @@ function deviceChoice(buyCost: number, rentCost: number, label = 'الجهاز')
     options: [
       { id: 'buy', label: `اشتري ${label}`, cost: buyCost, deviceBonus: 20, description: `+20 جنيه فلسطيني للحالات المناسبة` },
       { id: 'rent-device', label: `استأجر ${label}`, cost: rentCost, deviceBonus: 20, description: `+20 جنيه فلسطيني للحالات المناسبة` },
-      { id: 'skip', label: 'استغنى عنه', cost: 0, deviceBonus: 0, description: 'من غير تكلفة ومن غير مكافأة' },
+      { id: 'skip', label: 'استغنى عنه', cost: 0, deviceBonus: 0, description: 'بدون تكلفة وبدون مكافأة' },
     ],
   };
 }
@@ -152,7 +152,7 @@ function licenseChoice(): LevelChoiceDef {
     kind: 'license',
     title: 'قائمة الترخيص',
     options: [
-      { id: 'safety', label: 'معايير السلامة', cost: 150, spawnDelaySeconds: 20, description: 'سلامة المكان والأسرة — انتظار 20 ثانية' },
+      { id: 'safety', label: 'معايير السلامة', cost: 150, spawnDelaySeconds: 20, description: 'سلامة المكان والأسرّة — انتظار 20 ثانية' },
       { id: 'hygiene', label: 'النظافة والتعقيم', cost: 100, spawnDelaySeconds: 15, description: 'تعقيم ونظافة يومية — انتظار 15 ثانية' },
       { id: 'records', label: 'سجلات المرضى', cost: 80, spawnDelaySeconds: 10, description: 'ملفات منظمة — انتظار 10 ثانية' },
     ],
@@ -165,7 +165,7 @@ function layoutChoice(): LevelChoiceDef {
     kind: 'layout',
     title: 'شبكة التخطيط (٤×٣)',
     options: [
-      { id: 'place-items', label: 'وزّع العناصر', description: 'قرّب الأسرة من الاستقبال لتقليل المشي وزيادة الصبر' },
+      { id: 'place-items', label: 'وزّع العناصر', description: 'قرّب الأسرّة من الاستقبال لتقليل المشي وزيادة الصبر' },
     ],
   };
 }
@@ -189,7 +189,7 @@ function trainingChoice(title = 'تدريب الفريق'): LevelChoiceDef {
     kind: 'device',
     title,
     options: [
-      { id: 'none', label: 'من غير تدريب', cost: 0, speedMultiplier: 1, description: 'السرعة الحالية' },
+      { id: 'none', label: 'بدون تدريب', cost: 0, speedMultiplier: 1, description: 'السرعة الحالية' },
       { id: 'course', label: 'دورة تدريبية', cost: 150, speedMultiplier: 1.25, description: 'سرعة علاج أعلى بـ25%' },
       { id: 'intensive', label: 'تدريب مكثف', cost: 250, speedMultiplier: 1.45, description: 'سرعة علاج أعلى بـ45%' },
     ],
@@ -202,9 +202,9 @@ function loanChoice(): LevelChoiceDef {
     kind: 'budget',
     title: 'التمويل',
     options: [
-      { id: 'none', label: 'من غير تمويل', cost: 0, description: 'اعتمد على رصيدك الحالي' },
-      { id: 'loan', label: 'قرض توسع', upkeepCash: -1000, description: 'يضيف 1000 جنيه فلسطيني للسيولة دلوقتي' },
-      { id: 'partner', label: 'شريك ممول', upkeepCash: -800, description: 'يضيف 800 جنيه فلسطيني مقابل حصة في النمو' },
+      { id: 'none', label: 'بدون تمويل', cost: 0, description: 'اعتمد على رصيدك الحالي' },
+      { id: 'loan', label: 'قرض توسع', upkeepCash: -1000, description: 'بيضيف 1000 جنيه فلسطيني للسيولة هلق' },
+      { id: 'partner', label: 'شريك ممول', upkeepCash: -800, description: 'بيضيف 800 جنيه فلسطيني مقابل حصة بالنمو' },
     ],
   };
 }
@@ -213,65 +213,65 @@ const BACK = 'آلام أسفل الظهر';
 const SPORTS = 'إصابة رياضية';
 const KNEE = 'التهاب مفصل الركبة';
 const NECK = 'آلام الرقبة';
-const CHILD = ['تقوس الرجلين', 'تأخر المشي'];
+const CHILD = ['تقوس الرجلين', 'تأخر المشي', 'ضعف التوازن'];
 
 const CHAPTERS: { chapter: number; topics: TopicSpec[] }[] = [
   {
     chapter: 2,
     topics: [
       { title: 'الاستقبال', lesson: 'الاستقبال السريع أول انطباع: كل ثانية تأخير عند المكتب بتاكل من صبر المريض.' },
-      { title: 'الحجز', lesson: 'مواعيد محفوظة كويس معناها سرير فاضي في وقته وزبون راضي.' },
-      { title: 'طول الجلسة', lesson: 'جلست أطول بجودة أعلى ضد جلسات أكثر بسرعة — اختار على حسب مرضاك وقدرتك.', extra: () => [sessionLengthChoice()] },
-      { title: 'الإلغاءات', events: () => [cancelEv('cancel-1', 90, 'مريض ألغى حجزه في آخر لحظة'), cancelEv('cancel-2', 180, 'مريض تاني ألغى ومشي')], lesson: 'الإلغاءات جزء من الشغل: اللي يلغي بسرعة يسيب مكان للي بعده.' },
+      { title: 'الحجز', lesson: 'مواعيد محفوظة منيح يعني سرير فاضي بوقته وزبون مبسوط.' },
+      { title: 'طول الجلسة', lesson: 'جلسة أطول بجودة أعلى مقابل جلسات أكثر بسرعة — اختار على قد مرضاك وقدرتك.', extra: () => [sessionLengthChoice()] },
+      { title: 'الإلغاءات', events: () => [cancelEv('cancel-1', 90, 'مريض ألغى حجزه في آخر لحظة'), cancelEv('cancel-2', 180, 'مريض ثاني ألغى ومشي')], lesson: 'الإلغاءات جزء من الشغل: اللي بيلغي بسرعة بيترك مكان للي بعده.' },
       { title: 'ملف المريض', lesson: 'ملف منظم = علاج أسرع وأخطاء أقل.' },
-      { title: 'الدفع', events: () => [ev('late-pay', 100, -80, 'مريض اتأخر عن الدفع واضطررت تنتظر')], lesson: 'الدفع المتأخر بيخنق السيولة حتى لو الربح كويس على الورق.' },
-      { title: 'الديون', events: () => [ev('debt', 120, -120, 'ديون قديمة اتشطبت من الرصيد')], win: { neverBelowZero: true }, lesson: 'الديون المعدومة درس قاسي: حصّل بدري ووثّق كل جنيه.' },
-      { title: 'الشكاوى', events: () => [repEv('complaint', 90, -10, 'شكوى من الانتظار خفضت سمعتك')], win: { minReputation: 75 }, lesson: 'شكوى واحدة متعالجتش بسرعة بتخسرك أكتر من مريض.' },
-      { title: 'التقييمات', events: () => [repEv('good-review', 150, 5, 'تقييم حلو من مريض رفع سمعتك')], win: { minReputation: 80 }, lesson: 'التقييمات الحلوة رأس مال: بتجيب مرضى من غير ما تصرف جنيه تسويق.' },
+      { title: 'الدفع', events: () => [ev('late-pay', 100, -80, 'مريض تأخّر بالدفع واضطريت تستنّى')], lesson: 'الدفع المتأخر بيخنق السيولة حتى لو الربح منيح على الورق.' },
+      { title: 'الديون', events: () => [ev('debt', 120, -120, 'ديون قديمة انشطبت من الرصيد')], win: { neverBelowZero: true }, lesson: 'الديون المعدومة درس قاسي: حصّل بدري ووثّق كل جنيه.' },
+      { title: 'الشكاوى', events: () => [repEv('complaint', 90, -10, 'شكوى من الانتظار خفضت سمعتك')], win: { minReputation: 75 }, lesson: 'شكوى واحدة ما انعالجت بسرعة بتخسّرك أكتر من مريض.' },
+      { title: 'التقييمات', events: () => [repEv('good-review', 150, 5, 'تقييم منيح من مريض رفع سمعتك')], win: { minReputation: 80 }, lesson: 'التقييمات المنيحة رأس مال: بتجيب مرضى بدون ما تصرف ولا جنيه على التسويق.' },
       { title: 'امتحان: عشرون مريضًا', win: { patientsServed: 20 }, events: () => [ev('exam-cost', 120, -100, 'مصاريف شهر الامتحان')], lesson: 'كل مهارات الفصل الأول في امتحان واحد: استقبال وحجز ودفع وسمعة.' },
     ],
   },
   {
     chapter: 3,
     topics: [
-      { title: 'الإيرادات', win: { minProfit: 300 }, lesson: 'الإيراد من غير حساب التكلفة وهم. ركّز على الصافي.' },
-      { title: 'التكاليف الثابتة', events: () => [ev('fixed', 90, -180, 'إيجار ومصاريف ثابتة اتخصمت')], win: { minProfit: 300, endOfLevel: true, patientsServed: 10 }, lesson: 'الثابت بيطلع كل شهر مهما اشتغلت. خليه على قد طاقتك.' },
-      { title: 'التكاليف المتغيرة', events: () => [ev('variable', 120, -120, 'مستلزمات متغيرة اتصرفت مع الشغل')], win: { minProfit: 300, endOfLevel: true, patientsServed: 10 }, lesson: 'المتغير بيزيد مع كل مريض — احسبه في سعر جلستك من الأول.' },
-      { title: 'الربح', win: { minProfit: 400, endOfLevel: true, patientsServed: 10 }, lesson: 'الربح هو اللي بيتبقى بعد كل حاجة. لو مش بتعرف صافيك، مش بتعرف عيادتك.' },
-      { title: 'التدفق النقدي', events: () => [ev('cf1', 120, -100, 'دفعة كبيرة طلعت'), ev('cf2', 240, 150, 'تحصيلات كبيرة دخلت')], win: { minProfit: 350, endOfLevel: true, patientsServed: 12, neverBelowZero: true }, lesson: 'الربح على الورق مش فلوس في الدرج. التدفق هو وقود الشغل اليومي.' },
-      { title: 'نقطة التعادل', win: { minProfit: 250, patientsServed: 12 }, lesson: 'لازم تعرف كام مريض في الشهر بيغطوا تكاليفك — دول خط الأمان.' },
+      { title: 'الإيرادات', win: { minProfit: 300 }, lesson: 'الإيراد بدون حساب التكلفة وهم. ركّز على الصافي.' },
+      { title: 'التكاليف الثابتة', events: () => [ev('fixed', 90, -180, 'إيجار ومصاريف ثابتة انخصمت')], win: { minProfit: 300, endOfLevel: true, patientsServed: 10 }, lesson: 'الثابت بيطلع كل شهر مهما اشتغلت. خلّيه على قد طاقتك.' },
+      { title: 'التكاليف المتغيرة', events: () => [ev('variable', 120, -120, 'مستلزمات متغيرة انصرفت مع الشغل')], win: { minProfit: 300, endOfLevel: true, patientsServed: 10 }, lesson: 'المتغيّر بيزيد مع كل مريض — احسبه بسعر جلستك من الأول.' },
+      { title: 'الربح', win: { minProfit: 400, endOfLevel: true, patientsServed: 10 }, lesson: 'الربح هو اللي بيضل بعد كل شي. لو ما بتعرف صافيك، ما بتعرف عيادتك.' },
+      { title: 'التدفق النقدي', events: () => [ev('cf1', 120, -100, 'دفعة كبيرة طلعت'), ev('cf2', 240, 150, 'تحصيلات كبيرة دخلت')], win: { minProfit: 350, endOfLevel: true, patientsServed: 12, neverBelowZero: true }, lesson: 'الربح على الورق مو فلوس بالجيب. التدفق هو وقود الشغل اليومي.' },
+      { title: 'نقطة التعادل', win: { minProfit: 250, patientsServed: 12 }, lesson: 'لازم تعرف كم مريض بالشهر بيغطّوا تكاليفك — هدول خط الأمان.' },
       { title: 'تكلفة الجلسة', extra: () => [pricingChoice([
         { id: 'p40', label: '40 جنيه فلسطيني', sessionPrice: 40, spawnIntervalSeconds: 9, patienceDelta: 3, description: 'رخيص — حجم أكبر' },
         { id: 'p55', label: '55 جنيه فلسطيني', sessionPrice: 55, spawnIntervalSeconds: 12, description: 'متوازن' },
         { id: 'p70', label: '70 جنيه فلسطيني', sessionPrice: 70, spawnIntervalSeconds: 15, patienceDelta: -3, description: 'غالي — هامش أعلى' },
-      ])], win: { minProfit: 400, patientsServed: 12 }, lesson: 'لو متعرفش تكلفة الجلسة الحقيقية، سعرك تخمين مش تسعير.' },
-      { title: 'صندوق الطوارئ', events: () => [ev('emergency', 150, -200, 'طارئ كلّفك 200 جنيه فلسطيني')], win: { neverBelowZero: true, patientsServed: 16 }, lesson: 'صندوق الطوارئ بيتحوش في الأيام الحلوة عشان الأيام الوحشة.' },
-      { title: 'الضرائب', events: () => [ev('tax', 180, -180, 'ضريبة ورسوم اتخصمت')], win: { minProfit: 300, endOfLevel: true, patientsServed: 12 }, lesson: 'الضرائب مش مفاجأة لو حاسبت لها من أول جنيه.' },
-      { title: 'امتحان: أزمة سيولة', events: () => [ev('crisis1', 90, -150, 'تكلفة مفاجئة'), ev('crisis2', 200, -150, 'دفعة تانية مفاجئة')], win: { neverBelowZero: true, minProfit: 200, endOfLevel: true, patientsServed: 12 }, lesson: 'في أزمة السيولة اللي بينجو هو اللي عنده احتياطي وخطة تقشف.' },
+      ])], win: { minProfit: 400, patientsServed: 12 }, lesson: 'لو ما بتعرف تكلفة الجلسة الحقيقية، سعرك تخمين مو تسعير.' },
+      { title: 'صندوق الطوارئ', events: () => [ev('emergency', 150, -200, 'طارئ كلّفك 200 جنيه فلسطيني')], win: { neverBelowZero: true, patientsServed: 16 }, lesson: 'صندوق الطوارئ بينحط بالأيام المنيحة مشان الأيام الصعبة.' },
+      { title: 'الضرائب', events: () => [ev('tax', 180, -180, 'ضريبة ورسوم انخصمت')], win: { minProfit: 300, endOfLevel: true, patientsServed: 12 }, lesson: 'الضرائب مو مفاجأة لو حسبت إلها من أول جنيه.' },
+      { title: 'امتحان: أزمة سيولة', events: () => [ev('crisis1', 90, -150, 'تكلفة مفاجئة'), ev('crisis2', 200, -150, 'دفعة ثانية مفاجئة')], win: { neverBelowZero: true, minProfit: 200, endOfLevel: true, patientsServed: 12 }, lesson: 'بأزمة السيولة اللي بينجو هو اللي عنده احتياطي وخطة تقشّف.' },
     ],
   },
   {
     chapter: 4,
     topics: [
-      { title: 'الجمهور المستهدف', extra: () => [marketingChoice(1)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'التسويق الصح بيبدأ من الجمهور الصح، مش من أكبر إعلان.' },
-      { title: 'سوشيال ميديا', extra: () => [marketingChoice(1)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'السوشيال ميديا رخيصة وسريعة، بس تأثيرها بييجي على دفعات.' },
+      { title: 'الجمهور المستهدف', extra: () => [marketingChoice(1)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'التسويق الصح بيبدأ من الجمهور الصح، مو من أكبر إعلان.' },
+      { title: 'سوشيال ميديا', extra: () => [marketingChoice(1)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'السوشيال ميديا رخيصة وسريعة، بس تأثيرها بيجي على دفعات.' },
       { title: 'إحالات الأطباء', extra: () => [marketingChoice(1.2)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'إحالة دكتور موثوق بتساوي عشرات الإعلانات.' },
-      { title: 'ميزانية التسويق', extra: () => [marketingChoice(1.2)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'ميزانية التسويق ليها سقف: بعد نقطة معينة الجنيه الزيادة بيجيب مريض أغلى.' },
-      { title: 'تكلفة اكتساب المريض', extra: () => [marketingChoice(1)], win: { patientsServed: 20, maxSpendPerPatient: 15 }, lesson: 'احسب تكلفة المريض الواحد. لو أعلى من ربح جلسته، الحملة بتخسرك.' },
+      { title: 'ميزانية التسويق', extra: () => [marketingChoice(1.2)], win: { patientsServed: 20, maxSpendPerPatient: 20 }, lesson: 'ميزانية التسويق إلها سقف: بعد نقطة معينة الجنيه الزيادة بيجيب مريض أغلى.' },
+      { title: 'تكلفة اكتساب المريض', extra: () => [marketingChoice(1)], win: { patientsServed: 20, maxSpendPerPatient: 15 }, lesson: 'احسب تكلفة المريض الواحد. لو أعلى من ربح جلسته، الحملة بتخسّرك.' },
       { title: 'الباقات', extra: () => [pricingChoice([
-        { id: 'single', label: 'جلسة منفردة 55', sessionPrice: 55, spawnIntervalSeconds: 12, description: 'من غير التزام' },
+        { id: 'single', label: 'جلسة منفردة 55', sessionPrice: 55, spawnIntervalSeconds: 12, description: 'بدون التزام' },
         { id: 'pack5', label: 'باقة خمس جلسات 45', sessionPrice: 45, spawnIntervalSeconds: 9, patienceDelta: 2, description: 'رخيص — مرضى ملتزمين أكتر' },
-      ])], win: { patientsServed: 18 }, lesson: 'الباقات بتصغر ربح الجلسة بس بتملا الكراسي وتلتزم المرضى.' },
+      ])], win: { patientsServed: 18 }, lesson: 'الباقات بتصغّر ربح الجلسة بس بتملي الكراسي وبتخلّي المرضى يلتزموا.' },
       { title: 'الخصومات', extra: () => [pricingChoice([
-        { id: 'full', label: 'من غير خصم 60', sessionPrice: 60, spawnIntervalSeconds: 13, description: 'سعر كامل' },
+        { id: 'full', label: 'بدون خصم 60', sessionPrice: 60, spawnIntervalSeconds: 13, description: 'سعر كامل' },
         { id: 'discount', label: 'خصم إطلاق 45', sessionPrice: 45, spawnIntervalSeconds: 9, patienceDelta: 3, description: 'رخيص — حجم أكبر' },
-      ])], win: { patientsServed: 18, minProfit: 200 }, lesson: 'الخصم أداة حجم مش سياسة دائمة: قارن الربح الكلي مش سعر الجلسة.' },
-      { title: 'السمعة', events: () => [repEv('rep', 120, 5, 'كلام حلو عن العيادة رفع سمعتك')], win: { patientsServed: 18, minReputation: 85 }, lesson: 'السمعة قناة تسويق مجانية — بس بتتبني ببطء وبتتخرب بسرعة.' },
-      { title: 'المنافس', events: () => [repEv('competitor', 90, -5, 'المنافس الجديد شفط جزء من مرضاك')], extra: () => [pricingChoice([
+      ])], win: { patientsServed: 18, minProfit: 200 }, lesson: 'الخصم أداة حجم مو سياسة دايمة: قارن الربح الكلي مو سعر الجلسة.' },
+      { title: 'السمعة', events: () => [repEv('rep', 120, 5, 'كلام منيح عن العيادة رفع سمعتك')], win: { patientsServed: 18, minReputation: 85 }, lesson: 'السمعة قناة تسويق مجانية — بس بتنبني ببطء وبتخرب بسرعة.' },
+      { title: 'المنافس', events: () => [repEv('competitor', 90, -5, 'المنافس الجديد سحب جزء من مرضاك')], extra: () => [pricingChoice([
         { id: 'match', label: 'نافس بالسعر 50', sessionPrice: 50, spawnIntervalSeconds: 11, description: 'سعر السوق' },
         { id: 'premium', label: 'امّيز بالجودة 70', sessionPrice: 70, spawnIntervalSeconds: 14, patienceDelta: -2, description: 'أغلى بس صورة أقوى' },
-      ])], win: { patientsServed: 18 }, lesson: 'المنافس مش بيتنافس بالسعر بس. التمييز بالجودة أحيانًا أرخص من الحرب السعرية.' },
-      { title: 'امتحان: الحملة', extra: () => [marketingChoice(1.3)], win: { patientsServed: 25, maxSpendPerPatient: 20 }, lesson: 'الحملة الناجحة بتتحسب بالمريض اللي دفع والربح اللي فضل، مش بعدد المشاهدات.' },
+      ])], win: { patientsServed: 18 }, lesson: 'المنافس مو بس بالسعر. التمييز بالجودة أحيانًا أرخص من حرب الأسعار.' },
+      { title: 'امتحان: الحملة', extra: () => [marketingChoice(1.3)], win: { patientsServed: 25, maxSpendPerPatient: 20 }, lesson: 'الحملة الناجحة بتنحسب بالمريض اللي دفع والربح اللي ضل، مو بعدد المشاهدات.' },
     ],
   },
   {
@@ -286,94 +286,94 @@ const CHAPTERS: { chapter: number; topics: TopicSpec[] }[] = [
       { title: 'الحوافز', extra: () => [{
         id: 'incentive', kind: 'device' as const, title: 'حوافز الفريق',
         options: [
-          { id: 'none', label: 'من غير حوافز', cost: 0, speedMultiplier: 1, description: 'الوضع الحالي' },
+          { id: 'none', label: 'بدون حوافز', cost: 0, speedMultiplier: 1, description: 'الوضع الحالي' },
           { id: 'bonus', label: 'حوافز أداء', cost: 120, speedMultiplier: 1.2, description: '120 جنيه فلسطيني مقابل سرعة أعلى' },
         ],
       }], win: { patientsServed: 18 }, lesson: 'الحافز الصح بيحوّل التكلفة لسرعة، والحافز الغلط بيتحول لمصروف ثابت.' },
-      { title: 'الصراع', events: () => [repEv('conflict', 120, -8, 'خلاف في الفريق أثر على الجو العام')], win: { patientsServed: 18, minReputation: 75 }, lesson: 'صراع الفريق بيظهر على وش المرضى قبل ما يظهر في الأرقام.' },
-      { title: 'الاستقالة', events: () => [ev('resign', 150, -100, 'معالج استقال واضطررت تعلن وتعيد التنظيم'), repEv('resign-rep', 150, -5, 'المرضى قلقوا من تغيير المعالج')], win: { patientsServed: 18 }, lesson: 'استقالة واحدة بتورّيك هشاشة الاعتماد على شخص واحد.' },
-      { title: 'امتحان: أسبوع من غيرك', win: { patientsServed: 25 }, events: () => [cancelEv('sick', 150, 'المريض تاني ألغى لغياب التنظيم')], lesson: 'العيادة اللي بتقف بغياب صاحبها لسه مش مشروع، لسه شغلانة.' },
+      { title: 'الصراع', events: () => [repEv('conflict', 120, -8, 'خلاف في الفريق أثر على الجو العام')], win: { patientsServed: 18, minReputation: 75 }, lesson: 'صراع الفريق بيبيّن على وش المرضى قبل ما يبيّن بالأرقام.' },
+      { title: 'الاستقالة', events: () => [ev('resign', 150, -100, 'معالج استقال واضطريت تعلن وتعيد التنظيم'), repEv('resign-rep', 150, -5, 'المرضى قلقوا من تغيير المعالج')], win: { patientsServed: 18 }, lesson: 'استقالة واحدة بتورّيك هشاشة الاعتماد على شخص واحد.' },
+      { title: 'امتحان: أسبوع بدونك', win: { patientsServed: 25 }, events: () => [cancelEv('sick', 150, 'المريض الثاني ألغى لغياب التنظيم')], lesson: 'العيادة اللي بتوقف بغياب صاحبها لساتها مو مشروع، لساتها شغلانة.' },
     ],
   },
   {
     chapter: 6,
     topics: [
-      { title: 'الجدولة', win: { patientsServed: 18, maxAvgWaitSeconds: 20 }, lesson: 'جدول مظبوط بيخلي السرير يستنى المريض أقل مما المريض يستنى السرير.' },
-      { title: 'وقت الانتظار', win: { patientsServed: 18, maxAvgWaitSeconds: 12 }, lesson: 'وقت الانتظار هو أول حاجة بيحس بيها المريض — وآخر حاجة بتتنسى.' },
-      { title: 'المخزون', events: () => [ev('stock', 100, -120, 'شراء مستلزمات ومخزون')], win: { patientsServed: 18 }, lesson: 'مخزون ناقص بيوقف الشغل، ومخزون زيادة بياكل سيولة. وازن.' },
+      { title: 'الجدولة', win: { patientsServed: 18, maxAvgWaitSeconds: 20 }, lesson: 'جدول مزبوط بيخلّي السرير يستنّى المريض أقل ما المريض يستنّى السرير.' },
+      { title: 'وقت الانتظار', win: { patientsServed: 18, maxAvgWaitSeconds: 12 }, lesson: 'وقت الانتظار أول شي بيحسّ فيه المريض — وآخر شي بينتسى.' },
+      { title: 'المخزون', events: () => [ev('stock', 100, -120, 'شراء مستلزمات ومخزون')], win: { patientsServed: 18 }, lesson: 'مخزون ناقص بيوقّف الشغل، ومخزون زيادة بياكل سيولة. وازن.' },
       { title: 'الصيانة', events: () => [ev('maint', 120, -150, 'صيانة دورية للأجهزة والأسرة')], extra: () => [deviceChoice(500, 150, 'جهاز الصيانة')], win: { patientsServed: 18 }, lesson: 'الصيانة المخططة أرخص دايمًا من العطل المفاجئ.' },
-      { title: 'النظافة', extra: () => [licenseChoice()], win: { patientsServed: 16, requireLicense: true }, lesson: 'النظافة مش بند ترخيص وخلاص — هي جزء من تجربة العلاج.' },
+      { title: 'النظافة', extra: () => [licenseChoice()], win: { patientsServed: 16, requireLicense: true }, lesson: 'النظافة مو بس بند ترخيص — هي جزء من تجربة العلاج.' },
       { title: 'البروتوكولات', win: { patientsServed: 18, minReputation: 85 }, lesson: 'بروتوكول مكتوب بيخلي أي موظف يشتغل بنفس الجودة.' },
-      { title: 'الأتمتة', extra: () => [deviceChoice(500, 150, 'نظام الأتمتة')], suitable: [BACK], win: { patientsServed: 18 }, lesson: 'الأتمتة بتشيل الشغل الورقي وبتسرّع الاستقبال والحجز.' },
-      { title: 'الخصوصية', events: () => [repEv('privacy', 90, -10, 'تسريب معلومات مريض خفض سمعتك')], win: { patientsServed: 18, minReputation: 80 }, lesson: 'خصوصية المريض خط أحمر: سمعة واحدة بتتدمر في لحظة.' },
-      { title: 'عطل جهاز', events: () => [ev('failure', 110, -180, 'عطل كبير في الجهاز كلفك إصلاح فوري')], extra: () => [deviceChoice(500, 150)], win: { patientsServed: 18 }, lesson: 'العطل بييجي دايمًا في الزحمة. احتياطي الصيانة بيفرق.' },
+      { title: 'الأتمتة', extra: () => [deviceChoice(500, 150, 'نظام الأتمتة')], suitable: [BACK, NECK], win: { patientsServed: 18 }, lesson: 'الأتمتة بتشيل الشغل الورقي وبتسرّع الاستقبال والحجز.' },
+      { title: 'الخصوصية', events: () => [repEv('privacy', 90, -10, 'تسريب معلومات مريض خفض سمعتك')], win: { patientsServed: 18, minReputation: 80 }, lesson: 'خصوصية المريض خط أحمر: السمعة بتتدمر بلحظة.' },
+      { title: 'عطل جهاز', events: () => [ev('failure', 110, -180, 'عطل كبير بالجهاز كلّفك إصلاح فوري')], extra: () => [deviceChoice(500, 150)], win: { patientsServed: 18 }, lesson: 'العطل بيجي دايمًا بالزحمة. احتياطي الصيانة بيفرق.' },
       { title: 'امتحان: يوم الذروة', spawnA: 8, spawnB: 7, win: { patientsServed: 30 }, lesson: 'يوم الذروة بيكشف كل ضعف في الجدولة والانتظار والطاقم.' },
     ],
   },
   {
     chapter: 7,
     topics: [
-      { title: 'الالتزام بالعلاج', win: { patientsServed: 18, minReputation: 80 }, lesson: 'المريض الملتزم بيرجع وبيكمل — المتابعة جزء من العلاج مش رفاهية.' },
+      { title: 'الالتزام بالعلاج', win: { patientsServed: 18, minReputation: 80 }, lesson: 'المريض الملتزم بيرجع وبكمّل — المتابعة جزء من العلاج مو رفاهية.' },
       { title: 'النتائج', win: { patientsServed: 18, minReputation: 85 }, lesson: 'نتائج موثقة بتفرّق بين عيادة بتبيع جلسات وعيادة بتعالج فعلًا.' },
       { title: 'الرضا', win: { patientsServed: 18, minReputation: 85 }, lesson: 'الرضا هو الجسر بين الجودة والربح المستمر.' },
       { title: 'المتابعة', events: () => [repEv('followup', 150, 5, 'مكالمة متابعة أسعدت مريضًا قديمًا')], win: { patientsServed: 18 }, lesson: 'مكالمة متابعة واحدة أرخص من حملة إعلانات كاملة.' },
-      { title: 'خطأ إداري', events: () => [ev('admin', 100, -100, 'خطأ إداري كلّفك تعويضًا'), repEv('admin-rep', 100, -5, 'الخطأ الإداري وصل للمريض')], win: { patientsServed: 18 }, lesson: 'الخطأ الإداري الصغير بيكلف ثقة كبيرة. راجع قبل ما تبعت.' },
-      { title: 'السلامة', extra: () => [licenseChoice()], win: { patientsServed: 16, requireLicense: true }, lesson: 'السلامة مش تكلفة: حادثة واحدة بتمسح كل اللي بنيته.' },
-      { title: 'أخلاقيات البيع', win: { patientsServed: 18, minReputation: 85 }, lesson: 'بيع اللي يحتاجه المريض فعلًا. البيع الزائد بيكسب النهارده ويخسرك بكره.' },
-      { title: 'الخروج في الوقت', win: { patientsServed: 18, maxAvgWaitSeconds: 15 }, lesson: 'تخرج المريض في وقته الصحيح: لا تسيبه يتعلق ولا تسرّع خروجه.' },
-      { title: 'التدقيق', events: () => [repEv('audit', 130, -5, 'ملاحظات تدقيق على السجلات')], win: { patientsServed: 18, minReputation: 80 }, lesson: 'التدقيق الداخلي بيكتشف المشاكل وأنت لسه صغير على دفع تمنها.' },
-      { title: 'امتحان: الربح ضد الجودة', win: { patientsServed: 15, minProfit: 400, minReputation: 85, endOfLevel: true }, lesson: 'الامتحان الحقيقي: تكسب من غير ما تبيع الجودة. الاتنين مع بعض أصعب وأقيم.' },
+      { title: 'خطأ إداري', events: () => [ev('admin', 100, -100, 'خطأ إداري كلّفك تعويض'), repEv('admin-rep', 100, -5, 'الخطأ الإداري وصل للمريض')], win: { patientsServed: 18 }, lesson: 'الخطأ الإداري الصغير بيكلف ثقة كبيرة. راجع قبل ما تبعت.' },
+      { title: 'السلامة', extra: () => [licenseChoice()], win: { patientsServed: 16, requireLicense: true }, lesson: 'السلامة مو تكلفة: حادثة واحدة بتمسح كل اللي بنيته.' },
+      { title: 'أخلاقيات البيع', win: { patientsServed: 18, minReputation: 85 }, lesson: 'بيع اللي المريض بحاجته فعلًا. البيع الزائد بيربحك اليوم وبيخسّرك بكرا.' },
+      { title: 'الخروج في الوقت', win: { patientsServed: 18, maxAvgWaitSeconds: 15 }, lesson: 'تخرّج المريض بوقته الصحيح: لا تتركه يتعلّق ولا تستعجل خروجه.' },
+      { title: 'التدقيق', events: () => [repEv('audit', 130, -5, 'ملاحظات تدقيق على السجلات')], win: { patientsServed: 18, minReputation: 80 }, lesson: 'التدقيق الداخلي بيكتشف المشاكل وإنت لسا صغير على دفع تمنها.' },
+      { title: 'امتحان: الربح ضد الجودة', win: { patientsServed: 15, minProfit: 400, minReputation: 85, endOfLevel: true }, lesson: 'الامتحان الحقيقي: تكسب بدون ما تبيع الجودة. الاتنين مع بعض أصعب وأقيم.' },
     ],
   },
   {
     chapter: 8,
     topics: [
-      { title: 'البيلاتس', extra: () => [deviceChoice(450, 150, 'أجهزة بيلاتس')], suitable: [BACK], win: { patientsServed: 18 }, lesson: 'خدمة البيلاتس بتخدم شريحة آلام الظهر المزمنة — ركّز على الحالات المناسبة.' },
-      { title: 'الرياضيون', extra: () => [deviceChoice(450, 150, 'أجهزة تأهيل رياضي')], suitable: [SPORTS], win: { patientsServed: 18 }, lesson: 'الرياضي عايز سرعة رجوع للملعب — دي ميزتك التنافسية.' },
+      { title: 'البيلاتس', extra: () => [deviceChoice(450, 150, 'أجهزة بيلاتس')], suitable: [BACK, NECK], win: { patientsServed: 18 }, lesson: 'خدمة البيلاتس بتخدم شريحة آلام الظهر المزمنة — ركّز على الحالات المناسبة.' },
+      { title: 'الرياضيون', extra: () => [deviceChoice(450, 150, 'أجهزة تأهيل رياضي')], suitable: [SPORTS, BACK], win: { patientsServed: 18 }, lesson: 'الرياضي بدّه يرجع بسرعة للملعب — هاي ميزتك التنافسية.' },
       { title: 'الأطفال', extra: () => [deviceChoice(400, 150, 'أدوات أطفال')], suitable: CHILD, win: { patientsServed: 18 }, lesson: 'علاج الأطفال سوق مختلف: صبر الأهل جزء من خطة العلاج.' },
-      { title: 'كبار السن', extra: () => [deviceChoice(400, 150, 'أجهزة كبار السن')], suitable: [KNEE], win: { patientsServed: 18 }, lesson: 'كبار السن بيقدروا إنك تبطّأ وتشرح — الوقت ده بيتحول لولاء.' },
+      { title: 'كبار السن', extra: () => [deviceChoice(400, 150, 'أجهزة كبار السن')], suitable: [KNEE, BACK], win: { patientsServed: 18 }, lesson: 'كبار السن بيقدّروا لما تبطّأ وتشرح — هاد الوقت بيتحوّل لولاء.' },
       { title: 'الزيارات المنزلية', extra: () => [pricingChoice([
         { id: 'home', label: 'زيارة منزلية 80', sessionPrice: 80, spawnIntervalSeconds: 16, patienceDelta: -2, description: 'سعر أعلى — وقت سفر' },
         { id: 'clinic', label: 'في العيادة 55', sessionPrice: 55, spawnIntervalSeconds: 12, description: 'الوضع الحالي' },
-      ])], win: { patientsServed: 18 }, lesson: 'الزيارة المنزلية أغلى لأن وقتك بيضيع في الطريق — سعّر الوقت مش الجلسة.' },
+      ])], win: { patientsServed: 18 }, lesson: 'الزيارة المنزلية أغلى لأن وقتك بيضيع بالطريق — سعّر الوقت مو الجلسة.' },
       { title: 'الجلسات الجماعية', extra: () => [pricingChoice([
         { id: 'group', label: 'جلسة جماعية 35', sessionPrice: 35, spawnIntervalSeconds: 8, patienceDelta: 3, description: 'سعر أقل — عدد أكبر' },
         { id: 'single', label: 'جلسة فردية 55', sessionPrice: 55, spawnIntervalSeconds: 12, description: 'تركيز أعلى' },
-      ])], win: { patientsServed: 20 }, lesson: 'الجلسة الجماعية بتقلل السعر وبتزوّد العدد — احسبها بالساعة مش بالفرد.' },
-      { title: 'العلاج عن بُعد', extra: () => [deviceChoice(350, 120, 'منصة عن بُعد')], suitable: [BACK, NECK], win: { patientsServed: 18 }, lesson: 'العن بُعد بيوسع نطاقك الجغرافي من غير إيجار جديد.' },
+      ])], win: { patientsServed: 20 }, lesson: 'الجلسة الجماعية بتقلل السعر وبتزيد العدد — احسبها بالساعة مو بالفرد.' },
+      { title: 'العلاج عن بُعد', extra: () => [deviceChoice(350, 120, 'منصة عن بُعد')], suitable: [BACK, NECK], win: { patientsServed: 18 }, lesson: 'العلاج عن بُعد بيوسّع نطاقك الجغرافي بدون إيجار جديد.' },
       { title: 'بيع المنتجات', extra: () => [deviceChoice(300, 120, 'منتجات دعم')], suitable: [BACK, KNEE, SPORTS, NECK, ...CHILD], win: { patientsServed: 18 }, lesson: 'منتج مساعد مناسب بيكمل العلاج، ومنتج غلط بيضر السمعة.' },
       { title: 'عقود شركات', extra: () => [marketingChoice(1.2)], win: { patientsServed: 20, maxSpendPerPatient: 15 }, lesson: 'عقد شركة واحد مستقر أحسن من عشر حملات عشوائية.' },
-      { title: 'امتحان: مين الخدمة اللي تسيبها', extra: () => [deviceChoice(500, 150, 'الخدمة الجديدة')], suitable: [BACK], win: { patientsServed: 20, minCash: 400 }, lesson: 'مش كل خدمة تستاهل تكمل. القرار الصعب: تسيب اللي بيخسرك رغم حبك ليه.' },
+      { title: 'امتحان: شو الخدمة اللي بدنا نتركها؟', extra: () => [deviceChoice(500, 150, 'الخدمة الجديدة')], suitable: [BACK, NECK], win: { patientsServed: 20, minCash: 400 }, lesson: 'مو كل خدمة بتستاهل تكمّل. القرار الصعب: تترك الخدمة اللي عم تخسّرك رغم حبك إلها.' },
     ],
   },
   {
     chapter: 9,
     topics: [
-      { title: 'القرض', extra: () => [loanChoice()], win: { patientsServed: 12, minCash: 800, endOfLevel: true }, lesson: 'القرض سيولة دلوقتي والتزام بكره. خد على قد توسعك الفعلي.' },
+      { title: 'القرض', extra: () => [loanChoice()], win: { patientsServed: 12, minCash: 800, endOfLevel: true }, lesson: 'القرض سيولة هلق والتزام بكرا. خُد على قد توسّعك الفعلي.' },
       { title: 'الشراكة', extra: () => [loanChoice()], win: { patientsServed: 12, minCash: 800, endOfLevel: true }, lesson: 'الشريك بيدخل فلوس وخبرة — وبيشاركك في القرار والخسارة.' },
-      { title: 'المكان الأكبر', rentDelta: 200, win: { patientsServed: 20 }, lesson: 'المكان الأكبر إيجار أكبر وطاقة أكبر. املأه قبل ما تنقله.' },
-      { title: 'المعدات الكبيرة', extra: () => [deviceChoice(800, 250, 'الجهاز الكبير')], suitable: [BACK, SPORTS], win: { patientsServed: 12, devicePaysOff: true }, lesson: 'المعدة الكبيرة قرار رأسمالي: الاستئجار بيختبر الطلب قبل الشراء.' },
-      { title: 'مؤشرات الأداء', win: { patientsServed: 14, minProfit: 400, endOfLevel: true }, lesson: 'اللي مش بيُقاس مش بيتحسن. مؤشراتك الأسبوعية هي عدادات عربيتك.' },
-      { title: 'التفويض', extra: (c) => [secondSectionChoice(c.salary)], win: { patientsServed: 20 }, lesson: 'التفويض بيحرر وقتك من التشغيل عشان تبني النمو.' },
-      { title: 'مدير الوردية', extra: () => [trainingChoice('مدير الوردية')], win: { patientsServed: 20 }, lesson: 'مدير وردية كفء بيخلي العيادة تشتغل وأنت مش موجود.' },
+      { title: 'المكان الأكبر', rentDelta: 200, win: { patientsServed: 20 }, lesson: 'المكان الأكبر إيجار أكبر وطاقة أكبر. املأه قبل ما تنتقل إله.' },
+      { title: 'المعدات الكبيرة', extra: () => [deviceChoice(800, 250, 'الجهاز الكبير')], suitable: [BACK, SPORTS, NECK], win: { patientsServed: 12, devicePaysOff: true }, lesson: 'المعدة الكبيرة قرار رأسمالي: الاستئجار بيختبر الطلب قبل الشراء.' },
+      { title: 'مؤشرات الأداء', win: { patientsServed: 14, minProfit: 400, endOfLevel: true }, lesson: 'اللي ما بينقاس ما بيتحسّن. مؤشراتك الأسبوعية هي عدادات عربيتك.' },
+      { title: 'التفويض', extra: (c) => [secondSectionChoice(c.salary)], win: { patientsServed: 20 }, lesson: 'التفويض بيحرّر وقتك من التشغيل مشان تبني النمو.' },
+      { title: 'مدير الوردية', extra: () => [trainingChoice('مدير الوردية')], win: { patientsServed: 20 }, lesson: 'مدير وردية كفء بيخلّي العيادة تشتغل وإنت مو موجود.' },
       { title: 'دراسة الجدوى', extra: () => [loanChoice()], win: { patientsServed: 12, minCash: 900, endOfLevel: true }, lesson: 'دراسة الجدوى بتحول الحماس لأرقام قبل ما تدفع جنيه.' },
-      { title: 'الفرع التاني', extra: (c) => [secondSectionChoice(c.salary), marketingChoice(1)], win: { patientsServed: 22, maxSpendPerPatient: 20 }, lesson: 'الفرع التاني مش نسخة طبق الأصل: سوق ومرضى مختلفين.' },
+      { title: 'الفرع الثاني', extra: (c) => [secondSectionChoice(c.salary), marketingChoice(1)], win: { patientsServed: 22, maxSpendPerPatient: 20 }, lesson: 'الفرع الثاني مو نسخة طبق الأصل: سوق ومرضى مختلفين.' },
       { title: 'امتحان: الافتتاح', events: () => [ev('opening', 60, -200, 'تكاليف افتتاح الفرع الجديد')], win: { patientsServed: 25, minCash: 800, endOfLevel: true }, lesson: 'الافتتاح الناجح بيتحضر قبل اليوم الأول بشهور.' },
     ],
   },
   {
     chapter: 10,
     topics: [
-      { title: 'الفروع', extra: (c) => [secondSectionChoice(c.salary)], win: { patientsServed: 24 }, lesson: 'إدارة فروع متعددة محتاجة نظام، مش نسخ ولصق من الفرع الأول.' },
+      { title: 'الفروع', extra: (c) => [secondSectionChoice(c.salary)], win: { patientsServed: 24 }, lesson: 'إدارة فروع متعددة بحاجة نظام، مو نسخ ولصق من الفرع الأول.' },
       { title: 'معايير الجودة', win: { patientsServed: 24, minReputation: 85 }, lesson: 'المعيار الموحد هو اللي بيحمي الاسم لما الفروع تكتر.' },
-      { title: 'الهوية', extra: () => [marketingChoice(1.3)], win: { patientsServed: 24 }, lesson: 'الهوية القوية بتخلي المريض يختارك قبل ما يقارن السعر.' },
-      { title: 'الشراء المركزي', extra: () => [deviceChoice(600, 200, 'منصة شراء مركزي')], suitable: [BACK], win: { patientsServed: 24 }, lesson: 'الشراء المركزي بيقلل تكلفة المستلزمات على الشبكة كلها.' },
-      { title: 'الامتياز', extra: () => [loanChoice()], win: { patientsServed: 15, minCash: 1000, endOfLevel: true }, lesson: 'الامتياز بيبيع نظامك الجاهز — بس النظام لازم يبقى ناجح فعلًا الأول.' },
-      { title: 'المستثمر', extra: () => [loanChoice()], win: { patientsServed: 15, minCash: 1200, endOfLevel: true }, lesson: 'المستثمر بيشتري نمو مش حاضر. جهّز أرقامك قبل ما تقعد معاه.' },
-      { title: 'أزمة إعلامية', events: () => [repEv('media', 90, -15, 'أزمة إعلامية هزت سمعة الشبكة'), ev('media-cost', 90, -100, 'تكاليف إدارة الأزمة')], win: { patientsServed: 22, minReputation: 75 }, lesson: 'الأزمة الإعلامية بتتدار بالشفافية والسرعة، مش بالإنكار.' },
-      { title: 'الركود', events: () => [ev('recession', 120, -150, 'الركود ضرب الطلب وقلل السيولة')], win: { patientsServed: 18, minProfit: 300, endOfLevel: true }, lesson: 'في الركود اللي عنده احتياطي وتكاليف مرنة هو اللي بيكمل.' },
+      { title: 'الهوية', extra: () => [marketingChoice(1.3)], win: { patientsServed: 24 }, lesson: 'الهوية القوية بتخلّي المريض يختارك قبل ما يقارن السعر.' },
+      { title: 'الشراء المركزي', extra: () => [deviceChoice(600, 200, 'منصة شراء مركزي')], suitable: [BACK, NECK], win: { patientsServed: 24 }, lesson: 'الشراء المركزي بيقلل تكلفة المستلزمات على الشبكة كلها.' },
+      { title: 'الامتياز', extra: () => [loanChoice()], win: { patientsServed: 15, minCash: 1000, endOfLevel: true }, lesson: 'الامتياز بيبيع نظامك الجاهز — بس النظام لازم يكون ناجح فعلًا أول.' },
+      { title: 'المستثمر', extra: () => [loanChoice()], win: { patientsServed: 15, minCash: 1200, endOfLevel: true }, lesson: 'المستثمر بيشتري نمو مو حاضر. جهّز أرقامك قبل ما تقعد معه.' },
+      { title: 'أزمة إعلامية', events: () => [repEv('media', 90, -15, 'أزمة إعلامية هزت سمعة الشبكة'), ev('media-cost', 90, -100, 'تكاليف إدارة الأزمة')], win: { patientsServed: 22, minReputation: 75 }, lesson: 'الأزمة الإعلامية بتنحل بالشفافية والسرعة، مو بالإنكار.' },
+      { title: 'الركود', events: () => [ev('recession', 120, -150, 'الركود ضرب الطلب وقلل السيولة')], win: { patientsServed: 18, minProfit: 300, endOfLevel: true }, lesson: 'بالركود اللي عنده احتياطي وتكاليف مرنة هو اللي بكمّل.' },
       { title: 'خطة الخروج', win: { patientsServed: 12, minCash: 1000, endOfLevel: true }, lesson: 'الخروج المخطط بيحفظ قيمة اللي بنيته بدل ما يضيع في آخر لحظة.' },
-      { title: 'التحدي الأخير', events: () => [ev('final-cost', 120, -150, 'تكلفة التحدي النهائي'), repEv('final-rep', 240, -5, 'ضغط المرحلة الأخيرة على الفريق')], win: { patientsServed: 30, minProfit: 1000, minReputation: 80 }, lesson: 'من سرير واحد لشبكة كاملة: كل درس اتعلمته بيظهر هنا. بالتوفيق يا مدير.' },
+      { title: 'التحدي الأخير', events: () => [ev('final-cost', 120, -150, 'تكلفة التحدي النهائي'), repEv('final-rep', 240, -5, 'ضغط المرحلة الأخيرة على الفريق')], win: { patientsServed: 30, minProfit: 1000, minReputation: 80 }, lesson: 'من سرير واحد لشبكة كاملة: كل درس تعلّمته بيظهر هون. بالتوفيق يا مدير.' },
     ],
   },
 ];

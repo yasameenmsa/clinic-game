@@ -17,9 +17,9 @@ export default function SignIn({ initialGender, onSubmit }: SignInProps) {
   return (
     <main className="page">
       <div className="page__inner">
-        <h1 className="page__title">أهلًا بك في العيادة</h1>
-        <p className="page__lead">اختر شخصيتك للبدء. جنسك يحدد قسمك وسريرك في المستوى الأول،</p>
-        <p className="page__lead">وتوظيف معالج من الجنس الآخر لاحقًا يفتح القسم الثاني.</p>
+        <h1 className="page__title">أهلين فيك بالعيادة</h1>
+        <p className="page__lead">اختار شخصيتك للبدء. جنسك بيحدّد قسمك وسريرك بالمستوى الأول،</p>
+        <p className="page__lead">وتوظيف معالج من الجنس الثاني بعدين بيفتح القسم الثاني.</p>
 
         <div className="choice-grid" role="radiogroup" aria-label="جنس الشخصية">
           {OPTIONS.map((option) => (

@@ -2,7 +2,7 @@
   "id": 8,
   "chapter": 1,
   "title": "التسعير",
-  "goal": "اختار سعر الجلسة صح، وغيّره مرة في نص المستوى لو احتجت — وحقّق ربح 700 جنيه فلسطيني والسمعة فوق 70%.",
+  "goal": "اختار سعر الجلسة صح، وغيّره مرة بنص المستوى لو احتجت — وحقّق ربح 700 جنيه فلسطيني والسمعة فوق 70%.",
   "startingBudget": 1500,
   "timeLimit": 360,
   "prices": {
@@ -12,20 +12,68 @@
     "rent": 250
   },
   "patientTypes": [
-    { "gender": "female", "ageGroup": "adult", "weight": 0.425, "conditions": ["آلام أسفل الظهر", "التهاب مفصل الركبة"] },
-    { "gender": "male", "ageGroup": "adult", "weight": 0.425, "conditions": ["إصابة رياضية", "آلام الرقبة"] },
-    { "gender": "any", "ageGroup": "child", "weight": 0.15, "conditions": ["تقوس الرجلين", "تأخر المشي"] }
+    {
+      "gender": "female",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "آلام أسفل الظهر",
+        "التهاب مفصل الركبة",
+        "آلام الرقبة"
+      ]
+    },
+    {
+      "gender": "male",
+      "ageGroup": "adult",
+      "weight": 0.425,
+      "conditions": [
+        "إصابة رياضية",
+        "آلام الرقبة",
+        "آلام أسفل الظهر"
+      ]
+    },
+    {
+      "gender": "any",
+      "ageGroup": "child",
+      "weight": 0.15,
+      "conditions": [
+        "تقوس الرجلين",
+        "تأخر المشي",
+        "ضعف التوازن"
+      ]
+    }
   ],
   "events": [
     {
       "id": "price-change",
       "type": "pricing",
       "atSeconds": 150,
-      "description": "في نص المستوى: تقدر تغيّر سعر الجلسة مرة واحدة. السوق بيتغير!",
+      "description": "بنص المستوى: بتقدر تغيّر سعر الجلسة مرة واحدة. السوق عم يتغيّر!",
       "choices": [
-        { "id": "price-40", "label": "نزّل السعر لـ40", "sessionPrice": 40, "spawnIntervalSeconds": 10, "patienceDelta": 4, "description": "مرضى أكثر وصبر أعلى، بس دخل أقل لكل جلسة" },
-        { "id": "price-50", "label": "خلّي السعر 50", "sessionPrice": 50, "spawnIntervalSeconds": 11, "patienceDelta": 0, "description": "السعر المتوازن الحالي" },
-        { "id": "price-70", "label": "ارفع السعر لـ70", "sessionPrice": 70, "spawnIntervalSeconds": 14, "patienceDelta": -4, "description": "مرضى أقل وصبر أقل، بس ربح أعلى لكل جلسة" }
+        {
+          "id": "price-40",
+          "label": "نزّل السعر لـ40",
+          "sessionPrice": 40,
+          "spawnIntervalSeconds": 10,
+          "patienceDelta": 4,
+          "description": "مرضى أكثر وصبر أعلى، بس دخل أقل لكل جلسة"
+        },
+        {
+          "id": "price-50",
+          "label": "خلّي السعر 50",
+          "sessionPrice": 50,
+          "spawnIntervalSeconds": 11,
+          "patienceDelta": 0,
+          "description": "السعر المتوازن الحالي"
+        },
+        {
+          "id": "price-70",
+          "label": "ارفع السعر لـ70",
+          "sessionPrice": 70,
+          "spawnIntervalSeconds": 14,
+          "patienceDelta": -4,
+          "description": "مرضى أقل وصبر أقل، بس ربح أعلى لكل جلسة"
+        }
       ]
     }
   ],
@@ -34,8 +82,18 @@
       "id": "beds",
       "kind": "beds",
       "options": [
-        { "id": "one-bed", "label": "سرير واحد", "cost": 200, "beds": 1 },
-        { "id": "two-beds", "label": "سريران", "cost": 400, "beds": 2 }
+        {
+          "id": "one-bed",
+          "label": "سرير واحد",
+          "cost": 200,
+          "beds": 1
+        },
+        {
+          "id": "two-beds",
+          "label": "سريرين",
+          "cost": 400,
+          "beds": 2
+        }
       ]
     },
     {
@@ -43,9 +101,30 @@
       "kind": "pricing",
       "title": "سعر الجلسة الافتتاحي",
       "options": [
-        { "id": "price-40", "label": "40 جنيه فلسطيني", "sessionPrice": 40, "spawnIntervalSeconds": 10, "patienceDelta": 4, "description": "رخيص — مرضى كتير وصبرهم أعلى" },
-        { "id": "price-50", "label": "50 جنيه فلسطيني", "sessionPrice": 50, "spawnIntervalSeconds": 11, "patienceDelta": 0, "description": "متزن" },
-        { "id": "price-70", "label": "70 جنيه فلسطيني", "sessionPrice": 70, "spawnIntervalSeconds": 14, "patienceDelta": -4, "description": "غالي — مرضى أقل وصبرهم أقل" }
+        {
+          "id": "price-40",
+          "label": "40 جنيه فلسطيني",
+          "sessionPrice": 40,
+          "spawnIntervalSeconds": 10,
+          "patienceDelta": 4,
+          "description": "رخيص — مرضى كتير وصبرهم أعلى"
+        },
+        {
+          "id": "price-50",
+          "label": "50 جنيه فلسطيني",
+          "sessionPrice": 50,
+          "spawnIntervalSeconds": 11,
+          "patienceDelta": 0,
+          "description": "متوازن"
+        },
+        {
+          "id": "price-70",
+          "label": "70 جنيه فلسطيني",
+          "sessionPrice": 70,
+          "spawnIntervalSeconds": 14,
+          "patienceDelta": -4,
+          "description": "غالي — مرضى أقل وصبرهم أقل"
+        }
       ]
     }
   ],
@@ -60,5 +139,5 @@
     "twoStarsLostMax": 2,
     "threeStarsLostMax": 0
   },
-  "lesson": "السعر مش رقم وخلاص: الرخيص يملا المكان وياكل هامشك، والغالي يرفع الربح بس يضيّق السوق ويقلل الصبر."
+  "lesson": "السعر مو بس رقم: الرخيص بيملي المكان وبياكل هامشك، والغالي بيرفع الربح بس بيضيّق السوق وبيقلل الصبر."
 }
