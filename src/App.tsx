@@ -27,10 +27,12 @@ import Menu from './ui/Menu';
 import Settings from './ui/Settings';
 import Setup from './ui/Setup';
 import Shop from './ui/Shop';
+import CloudSave from './ui/CloudSave';
+import { pushCurrentSaveIfSignedIn } from './cloud/supabase';
 import SignIn from './ui/SignIn';
 import { LEVELS } from './data/levels';
 
-type Screen = 'signin' | 'menu' | 'help' | 'shop' | 'map' | 'setup' | 'game';
+type Screen = 'signin' | 'menu' | 'help' | 'shop' | 'cloud' | 'map' | 'setup' | 'game';
 
 interface StoredSetup extends LevelSetup {
   startingCash: number;
@@ -159,6 +161,7 @@ export default function App() {
           onPlay={() => setScreen('map')}
           onHelp={() => setScreen('help')}
           onShop={() => setScreen('shop')}
+          onCloud={() => setScreen('cloud')}
           onSettings={() => setSettingsOpen(true)}
           onLogout={() => {
             clearSession();
@@ -190,9 +193,26 @@ export default function App() {
         wallet={save.wallet ?? 0}
         ownedItems={save.ownedItems ?? []}
         onBack={() => setScreen('menu')}
-        onBuy={(item) =>
-          applySave((prev) => withPurchasedItem(prev, item.id, item.price) ?? prev)
-        }
+        onBuy={(item) => {
+          const next = withPurchasedItem(save, item.id, item.price);
+          if (next) {
+            setSave(next);
+            persistSave(next);
+            void pushCurrentSaveIfSignedIn();
+          }
+        }}
+      />
+    );
+  }
+
+  if (screen === 'cloud') {
+    return (
+      <CloudSave
+        onBack={() => setScreen('menu')}
+        onApplySave={(merged) => {
+          setSave(merged);
+          persistSave(merged);
+        }}
       />
     );
   }
@@ -248,9 +268,10 @@ export default function App() {
         setScreen('setup');
       }}
       onExitMap={() => setScreen('map')}
-      onLevelFinished={(report) =>
-        applySave((prev) => withLevelResult(prev, LEVEL.id, report.stars, report.netProfit))
-      }
+      onLevelFinished={(report) => {
+        applySave((prev) => withLevelResult(prev, LEVEL.id, report.stars, report.netProfit));
+        void pushCurrentSaveIfSignedIn();
+      }}
       tutorialDone={save.tutorialDone}
       onTutorialDone={() => applySave((prev) => withTutorialDone(prev))}
       />
