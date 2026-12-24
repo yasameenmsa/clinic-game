@@ -10,6 +10,7 @@ import {
   type GameState,
 } from '../src/logic/state';
 import {
+  mergeSaveData,
   walletAwardFor,
   withLevelResult,
   withPurchasedItem,
@@ -62,6 +63,48 @@ describe('permanent shop wallet', () => {
     expect(bought?.ownedItems).toEqual(['chairs']);
     expect(withPurchasedItem(bought!, 'chairs', 200)).toBeNull();
     expect(withPurchasedItem(rich, 'device', 600)).toBeNull();
+  });
+});
+
+describe('cloud save merge', () => {
+  it('keeps the best stars, highest wallet, and union of purchases', () => {
+    const local: SaveData = {
+      ...baseSave(),
+      progress: { stars: { '1': 3, '2': 1 } },
+      wallet: 120,
+      ownedItems: ['chairs'],
+      updatedAt: 200,
+    };
+    const cloud: SaveData = {
+      ...baseSave(),
+      progress: { stars: { '1': 2, '3': 2 } },
+      wallet: 450,
+      ownedItems: ['device'],
+      settings: { sound: false },
+      updatedAt: 100,
+    };
+    const merged = mergeSaveData(local, cloud);
+    expect(merged.progress.stars).toEqual({ '1': 3, '2': 1, '3': 2 });
+    expect(merged.wallet).toBe(450);
+    expect(merged.ownedItems).toEqual(expect.arrayContaining(['chairs', 'device']));
+    // Local is newer, so its settings win.
+    expect(merged.settings.sound).toBe(true);
+    expect(merged.updatedAt).toBe(200);
+  });
+
+  it('takes profile and settings from the newer side', () => {
+    const local: SaveData = { ...baseSave(), updatedAt: 10 };
+    const cloud: SaveData = {
+      ...baseSave(),
+      profile: { gender: 'male' },
+      settings: { sound: false },
+      tutorialDone: true,
+      updatedAt: 999,
+    };
+    const merged = mergeSaveData(local, cloud);
+    expect(merged.profile?.gender).toBe('male');
+    expect(merged.settings.sound).toBe(false);
+    expect(merged.tutorialDone).toBe(true);
   });
 });
 

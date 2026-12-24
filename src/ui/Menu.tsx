@@ -9,6 +9,7 @@ interface MenuProps {
   onPlay: () => void;
   onHelp: () => void;
   onShop: () => void;
+  onCloud: () => void;
   onSettings: () => void;
   onLogout: () => void;
 }
@@ -22,6 +23,7 @@ export default function Menu({
   onPlay,
   onHelp,
   onShop,
+  onCloud,
   onSettings,
   onLogout,
 }: MenuProps) {
@@ -52,6 +54,9 @@ export default function Menu({
         </button>
         <button type="button" className="btn btn--secondary" onClick={onShop}>
           متجر العيادة
+        </button>
+        <button type="button" className="btn btn--secondary" onClick={onCloud}>
+          الحفظ السحابي
         </button>
         <button type="button" className="btn btn--secondary" onClick={onSettings}>
           الإعدادات

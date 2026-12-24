@@ -10,6 +10,8 @@ export interface SaveData {
   wallet?: number;
   /** Permanent shop purchases that stay active in every level. */
   ownedItems?: string[];
+  /** Last local modification time (ms epoch); used for optional cloud sync merges. */
+  updatedAt?: number;
 }
 
 const SAVE_KEY = 'clinic-game-save-v1';
@@ -156,6 +158,7 @@ function defaultSave(): SaveData {
     tutorialDone: false,
     wallet: 0,
     ownedItems: [],
+    updatedAt: 0,
   };
 }
 
@@ -192,6 +195,10 @@ export function loadSave(): SaveData {
     const ownedItems = Array.isArray(parsed.ownedItems)
       ? [...new Set(parsed.ownedItems.filter((id): id is string => typeof id === 'string'))]
       : [];
+    const updatedAt =
+      typeof parsed.updatedAt === 'number' && Number.isFinite(parsed.updatedAt) && parsed.updatedAt > 0
+        ? Math.floor(parsed.updatedAt)
+        : 0;
     return {
       version: 1,
       profile,
@@ -200,6 +207,7 @@ export function loadSave(): SaveData {
       tutorialDone: parsed.tutorialDone === true,
       wallet,
       ownedItems,
+      updatedAt,
     };
   } catch {
     return defaultSave();
@@ -208,7 +216,7 @@ export function loadSave(): SaveData {
 
 export function persistSave(data: SaveData): void {
   try {
-    window.localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    window.localStorage.setItem(SAVE_KEY, JSON.stringify({ ...data, updatedAt: Date.now() }));
   } catch {
     // Storage can be unavailable (private mode); the game still runs unsaved.
   }
@@ -262,6 +270,29 @@ export function withLevelResult(
     return withStars;
   }
   return { ...withStars, wallet: (data.wallet ?? 0) + award };
+}
+
+/**
+ * Merge a local save with a cloud save without losing progress on either side:
+ * stars take the best per level, wallet the higher balance, purchases the union;
+ * profile/settings/tutorial come from the more recently modified side.
+ */
+export function mergeSaveData(local: SaveData, cloud: SaveData): SaveData {
+  const stars: Record<string, number> = { ...cloud.progress.stars };
+  for (const [levelId, value] of Object.entries(local.progress.stars)) {
+    stars[levelId] = Math.max(stars[levelId] ?? 0, value);
+  }
+  const newer = (cloud.updatedAt ?? 0) >= (local.updatedAt ?? 0) ? cloud : local;
+  return {
+    version: 1,
+    profile: newer.profile,
+    settings: newer.settings,
+    progress: { stars },
+    tutorialDone: newer.tutorialDone,
+    wallet: Math.max(local.wallet ?? 0, cloud.wallet ?? 0),
+    ownedItems: [...new Set([...(cloud.ownedItems ?? []), ...(local.ownedItems ?? [])])],
+    updatedAt: Math.max(local.updatedAt ?? 0, cloud.updatedAt ?? 0),
+  };
 }
 
 /** Buy a permanent shop item; returns null when already owned or unaffordable. */
